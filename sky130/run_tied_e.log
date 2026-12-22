@@ -1,0 +1,16 @@
+tied VDD=1.8 k=3: leak 0.05762 pW (channel 0.00776), levels 0.153-0.156 V, delay nan ns, E_sw nan fJ, LDP nan zJ
+tied VDD=0.9 k=3: leak 0.0175 pW (channel 0.00314), levels 0.028-0.028 V, delay nan ns, E_sw nan fJ, LDP nan zJ
+tied VDD=1.2 k=3: leak 0.02165 pW (channel 0.00437), levels 0.050-0.053 V, delay nan ns, E_sw nan fJ, LDP nan zJ
+tied VDD=0.6 k=2: leak 0.006801 pW (channel 0.00197), levels 0.020-0.025 V, delay nan ns, E_sw nan fJ, LDP nan zJ
+tied VDD=1.2 k=0: leak 7.55 pW (channel 7.55), levels 0.000-1.200 V, delay 0.1976 ns, E_sw 10.01 fJ, LDP 1.492 zJ
+tied VDD=1.8 k=0: leak 22.78 pW (channel 20.7), levels 0.000-1.800 V, delay 0.0721 ns, E_sw 23.67 fJ, LDP 1.642 zJ
+tied VDD=0.9 k=0: leak 4.104 pW (channel 4.1), levels 0.000-0.900 V, delay 0.8195 ns, E_sw 5.398 fJ, LDP 3.363 zJ
+tied VDD=0.6 k=3: leak 0.007528 pW (channel 0.00193), levels 0.016-0.016 V, delay nan ns, E_sw nan fJ, LDP nan zJ
+tied VDD=0.6 k=0: leak 1.947 pW (channel 1.95), levels 0.000-0.600 V, delay 35.34 ns, E_sw 2.216 fJ, LDP 68.81 zJ
+tied VDD=1.2 k=1: leak 0.004018 pW (channel 0.000225), levels 0.006-0.548 V, delay 5.57e+07 ns, E_sw 113.1 fJ, LDP 2.238e+05 zJ
+tied VDD=0.9 k=1: leak 0.006392 pW (channel 0.000158), levels 0.002-0.461 V, delay 5.307e+07 ns, E_sw -196.7 fJ, LDP 3.392e+05 zJ
+tied VDD=1.8 k=1: leak 0.09953 pW (channel 0.00176), levels 0.024-0.737 V, delay 9.048e+07 ns, E_sw -938.6 fJ, LDP 9.005e+06 zJ
+tied VDD=0.6 k=1: leak 0.002788 pW (channel 0.000155), levels 0.001-0.352 V, delay 6.088e+07 ns, E_sw 14.87 fJ, LDP 1.697e+05 zJ
+tied VDD=0.9 k=2: leak 0.006344 pW (channel 0.00215), levels 0.008-0.167 V, delay 1.725e+08 ns, E_sw 2613 fJ, LDP 1.094e+06 zJ
+tied VDD=1.2 k=2: leak 0.01587 pW (channel 0.00233), levels 0.018-0.234 V, delay 2.089e+08 ns, E_sw -374.2 fJ, LDP 3.316e+06 zJ
+tied VDD=1.8 k=2: leak 0.07211 pW (channel 0.00486), levels 0.082-0.302 V, delay 4.378e+08 ns, E_sw 1.641e+04 fJ, LDP 3.157e+07 zJ

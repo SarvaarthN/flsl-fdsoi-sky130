@@ -89,7 +89,7 @@ def footer(c, doc):
     c.saveState()
     c.setFont("Sans", 7.5)
     c.setFillColor(MUTED)
-    c.drawString(20 * mm, 12 * mm, "FLSL in FDSOI: reproduction and SKY130 guard-count study")
+    c.drawString(20 * mm, 12 * mm, "FLSL in FDSOI: reproduction and SKY130 studies")
     c.drawRightString(A4[0] - 20 * mm, 12 * mm, str(doc.page))
     c.restoreState()
 
@@ -125,10 +125,10 @@ def build():
     st = []
 
     st += [P("Feedforward Leakage Suppression Logic: reproduction in 22 nm FDSOI models "
-             "and a guard-count study in SKY130", "title"), Spacer(1, 4),
+             "and three follow-up studies in SKY130", "title"), Spacer(1, 4),
            P("Behavioural ngspice reproduction of arXiv:2608.13189 (<i>Enabling Ultra-Low-Power "
              "Always-On Feedforward Leakage Suppression Logic Circuits with FDSOI</i>), followed by a "
-             "sweep of the number of leakage guards per path in the open SkyWater 130 nm PDK.", "sub"),
+             "SkyWater 130 nm study: the number of guards per path, isolated-well guards, and the lowest-power gate style for a required clock rate.", "sub"),
            Spacer(1, 10)]
 
     st.append(callout([
@@ -145,11 +145,19 @@ def build():
             "than k = 1. k = 3 cannot hold distinct logic levels. Leakage × delay is lowest at "
             "<b>k = 0</b> by 5–7 orders of magnitude. Among the guarded variants, <b>k = 1</b> is best at "
             "every supply.",
+            "<b>Part C, faster guards in SKY130?</b> Putting each guard in its own isolated well to remove "
+            "the body effect keeps a logic swing. But the low level sits at 0.2–0.5 V, so every gate "
+            "leaks <b>0.5–8 nW</b>, 120–340× <i>more</i> than plain CMOS. The body effect is part of how "
+            "bulk FLSL holds its guards off.",
+            "<b>Part D, lowest power at a required clock.</b> For a block the size of the paper's FIR, "
+            "FLSL k = 1 at 0.6 V draws the least power below <b>≈0.12 Hz</b>: about 57 pW, against 40 nW "
+            "for the best CMOS option, a <b>≈700×</b> saving. Above that clock, CMOS at 0.6 V wins. The "
+            "crossover is set by FLSL's maximum clock rate and barely moves with switching energy or "
+            "activity.",
             "<b>What it means.</b> One guard per path removes almost all subthreshold leakage. What is "
-            "left is junction/GIDL leakage that more guards cannot reduce. Whether FLSL pays off then "
-            "depends on whether the process can make the guards fast. FDSOI can, through back-gate "
-            "bias. A bulk process with bodies on the rails, like SKY130, cannot: its guards switch in "
-            "tens of milliseconds.",
+            "left is junction/GIDL leakage that more guards cannot reduce. FLSL is then worth using up to "
+            "the clock rate its guards can support. FDSOI raises that rate with back-gate bias. Bulk "
+            "SKY130 has no equivalent, so there FLSL is a sub-Hz specialist.",
         ])]))
 
     # ------------------------------------------------------------------ background
@@ -253,11 +261,6 @@ def build():
            table(rows, [0.08, 0.05, 0.17, 0.09, 0.19, 0.14, 0.18], highlight=hl),
            P("Table B1 — SKY130 k-sweep (shaded: k = 1, standard FLSL). “vs k−1” is the leakage change "
              "from one fewer guard (÷ = lower, × = higher).", "cap"),
-           fig("sky130/flsl_k_sweep.png",
-               "Fig. B1 — (a) Leakage per inverter vs k; orange × marks non-functional points. (b) Delay per "
-               "stage. (c) Leakage × delay; circle = overall minimum, square = minimum among k ≥ 1. "
-               "(d) Leakage composition at 1.8 V: channel (subthreshold) versus the remainder "
-               "(GIDL + junction)."),
            P("3.3 Where the leakage curve flattens", "h2"),
            P("It flattens right after <b>k = 1</b>. At 1.8 V the first guard pair cuts leakage 229×, "
              "from 22.8 pW to 0.10 pW, and channel current falls from 91% of the total to about 2%. "
@@ -268,6 +271,11 @@ def build():
              "guards also degrade the logic levels: at 1.8 V the high level falls from 0.74 V (k = 1) "
              "to 0.30 V (k = 2). At k = 3 the two levels collapse to within a few mV, and the chain no "
              "longer carries a logic value."),
+           fig("sky130/flsl_k_sweep.png",
+               "Fig. B1 — (a) Leakage per inverter vs k; orange × marks non-functional points. (b) Delay per "
+               "stage. (c) Leakage × delay; circle = overall minimum, square = minimum among k ≥ 1. "
+               "(d) Leakage composition at 1.8 V: channel (subthreshold) versus the remainder "
+               "(GIDL + junction).", width=0.9 * CONTENT_W),
            P("3.4 Where leakage × delay is lowest", "h2"),
            P("Overall it is lowest at <b>k = 0</b>: about 1.5–3.4 × 10<super>−21</super> J, against "
              "2 × 10<super>−16</super> J or more for any guarded variant. Guards are slow in SKY130 for "
@@ -281,8 +289,75 @@ def build():
              "lowest (4 fW per inverter)."),
            ]
 
+    # ------------------------------------------------------------------ part C
+    st += [P("4. Part C: can isolated wells make the guards faster?", "h1"),
+           P("The guards are slow partly because of the body effect. A header's source sits well above "
+             "its grounded body, which raises its threshold. With a deep n-well, each guard can sit in its "
+             "own isolated well, tied to its own source. This removes the body effect, and it is the "
+             "closest bulk gets to FDSOI's back-gate control. I simulated five options: bodies on the "
+             "rails (standard), both guards isolated, headers only, footers only, and wells driven by each "
+             "guard's own gate signal (dynamic-threshold MOS). Each isolated well adds its junction "
+             "capacitance (2.4–3.0 fF, from the SKY130 diode model). Its reverse leakage (≈0.1 fW per "
+             "gate) is added separately."),
+           P("Instantiating the SKY130 well-diode models directly made the fA-level operating point fail. "
+             "It sometimes converged to impossible states: negative supply power, or nodes above V"
+             "<sub>DD</sub>. Even with the diodes replaced, several variants still solve that way. I "
+             "therefore accept a 16-stage DC solution only if it converges, draws positive supply power, "
+             "keeps every node between the rails, and agrees at two gmin values."),
+           fig("sky130/wells.png",
+               "Fig. C1 — (a, b) Output of each stage of a 16-stage k = 1 chain driven by an ideal logic "
+               "input, standard versus isolated-well guards. (c) Leakage per gate, for the cases that pass "
+               "the physical checks."),
+           P("Only the fully isolated option passes the checks, at 1.8 V and 0.9 V. It keeps a logic swing "
+             "(0.51–1.32 V at 1.8 V), but the low level never gets near 0 V. The logic transistors are "
+             "therefore never fully off, and every gate draws <b>7.8 nW</b> at 1.8 V and <b>0.49 nW</b> at "
+             "0.9 V. That is about 10<super>5</super>× standard FLSL and 120–340× plain CMOS. Where the "
+             "single-sided variants do solve cleanly, the level collapses to mid-rail. The other variants "
+             "are non-physical with these models. Conclusion: in bulk FLSL the body effect is not just a "
+             "speed penalty. It is part of what holds an off guard in super-cutoff and pulls the low level "
+             "to the rail. No cheap well trick in SKY130 buys speed without giving up the leakage "
+             "advantage."),
+           ]
+
+    # ------------------------------------------------------------------ part D
+    st += [P("5. Part D: lowest power at a required clock rate", "h1"),
+           P("Leakage × delay weighs leakage and speed equally. An always-on block instead has a clock "
+             "rate f it must meet, and the best gate is the lowest-power one that is fast enough. For a "
+             "block of N gates, D FO4 stages deep, with activity α: f<sub>max</sub> = 1/(D·t<sub>stage"
+             "</sub>) and P(f) = N·(P<sub>leak</sub> + α·E<sub>sw</sub>·f) for f ≤ f<sub>max</sub>. N ≈ "
+             "20,600, D ≈ 134 and α ≈ 0.22 are taken from the reproduced FIR (Part A). t<sub>stage</sub>, "
+             "P<sub>leak</sub> and E<sub>sw</sub> (supply energy of one FO4 gate event, including "
+             "supply-to-ground current during the transition) come from new SKY130 simulations at 1.8, "
+             "1.2, 0.9 and 0.6 V."),
+           P("Switching energy is supply energy minus leakage over the simulated window. For FLSL that "
+             "window lasts seconds, and the leakage subtracted is tens to hundreds of pJ, far more than "
+             "the switching energy. FLSL energy therefore resolved cleanly only for k = 1 at 1.2 V "
+             "(113 fJ) and 0.6 V (15 fJ). The rest use an estimate. Trapezoidal integration also rang "
+             "badly on these windows, so the transients use gear integration, which matches the CMOS "
+             "energies to 0.1%. The winner bands were recomputed with FLSL energy forced to 0 and to "
+             "20 pJ (Fig. D1b), and they do not change."),
+           fig("sky130/fclk.png",
+               "Fig. D1 — (a) Block power versus required clock for every functional SKY130 option; each "
+               "line ends at that option's f<sub>max</sub>. (b) Lowest-power option by clock rate, for "
+               "this block and for four sensitivity cases."),
+           table([
+               ["Required clock", "Lowest-power option", "Block power"],
+               ["below ≈0.12 Hz", "FLSL k = 1, 0.6 V", "≈57–64 pW"],
+               ["0.14 Hz – 0.2 MHz", "CMOS, 0.6 V", "≈40 nW, rising above ≈1 kHz"],
+               ["0.2 – 9 MHz", "CMOS, 0.9 V", "≈5–215 µW"],
+               ["9 – 100 MHz", "CMOS, 1.2 V then 1.8 V", "≈0.4–11 mW"],
+           ], [0.28, 0.36, 0.36]),
+           Spacer(1, 6),
+           P("Below about 0.1 Hz, FLSL cuts block power by <b>≈700×</b> against the best CMOS choice. "
+             "Above it, FLSL simply cannot keep up: 134 stages × 61 ms per stage is about 8 s per clock "
+             "edge. k = 2 never wins. A shallower block (20 stages) moves the crossover to ≈0.9 Hz. "
+             "Activity and switching energy don't move it, because even at f<sub>max</sub> an FLSL gate "
+             "leaks about as much energy per clock period (≈30 fJ) as it spends switching (≈25 fJ). "
+             "Leakage × delay hides this window entirely, because it ranks CMOS first at every supply."),
+           ]
+
     # ------------------------------------------------------------------ significance
-    st += [P("4. What the results signify", "h1"),
+    st += [P("6. What the results signify", "h1"),
            *bullets([
                "<b>One guard is the right number.</b> In both processes the guard's job is to suppress "
                "subthreshold current, and one series device in super-cutoff already does that. After "
@@ -302,24 +377,29 @@ def build():
                "such knob. In SKY130, a k = 1 gate at 1.2 V needs ≈56 ms per stage. At the reproduced FIR's "
                "logic depth (≈134 FO4 stages) that is several seconds per clock, i.e. a clock well below "
                "1 Hz.",
-               "<b>Practical consequence.</b> FLSL is a niche style: always-on blocks that switch very "
-               "rarely (wake-up controllers, retention or timer logic) and where standby leakage dominates "
-               "the energy budget. In such blocks a 10<super>2</super>–10<super>3</super>× leakage cut "
-               "matters more than delay, so the leakage × delay ranking, which favours CMOS, is not the "
-               "deciding metric. The deciding question is: “What is the lowest leakage that still meets "
-               "the required throughput?” FDSOI widens the range of throughputs where FLSL is the answer. "
-               "In SKY130 it applies only to sub-Hz logic unless the guards get separate wells or bias.",
+               "<b>The body effect is load-bearing in bulk.</b> Removing it with isolated wells (Part C) "
+               "leaves the low level 0.2–0.5 V above ground, and leakage rises 10<super>5</super>×. Bulk "
+               "cannot borrow FDSOI's trick of adjusting the guards' threshold through the back gate "
+               "without losing super-cutoff.",
+               "<b>Practical consequence.</b> Judged by the right metric, lowest power at a required clock "
+               "(Part D), FLSL in SKY130 is the best choice for blocks clocked below ≈0.1–1 Hz, with a "
+               "≈700× power cut. Examples are wake-up timers, retention or watchdog logic, and slow sensor "
+               "accumulators. Above that, CMOS at a reduced supply wins. FDSOI keeps the leakage advantage "
+               "and, with back-gate bias, pushes FLSL's ceiling from sub-Hz to tens of kHz (Part A). That is "
+               "the paper's case for FDSOI, seen here from the bulk side.",
            ]),
-           P("5. Limitations", "h1"),
+           P("7. Limitations", "h1"),
            *bullets([
                "Part A uses calibrated behavioural models, not the foundry 22FDX PDK. Device-level "
                "agreement is partly by construction, and the temperature behaviour is wrong (Section "
                "2.2). The system-level results reuse the paper's scaling method rather than a full "
                "synthesised netlist.",
-               "Part B covers one corner (TT, 25 °C), minimum-size devices and bodies tied to the rails. "
-               "Wider guards, guards in their own wells biased to source (possible with SKY130 deep "
-               "n-well), or low-V<sub>t</sub> guard devices would speed up the guarded variants and could "
-               "change the leakage × delay ranking among them. Those were not simulated.",
+               "Parts B–D cover one corner (TT, 25 °C) and minimum-size devices. Wider or low-V<sub>t</sub> "
+               "guards were not simulated. In Part C several isolated-well variants could not be solved "
+               "physically with the SKY130 models, and the well junctions use an assumed 1.5 µm² well.",
+               "Part D's block parameters come from the reproduced FIR, not a synthesised SKY130 netlist. "
+               "FLSL switching energy resolved only at 0.6 and 1.2 V (k = 1); elsewhere it is estimated, "
+               "and the result is shown to be insensitive to it.",
                "In Part B the split between GIDL and junction leakage is taken by difference from the "
                "exact supply power. The SKY130 model's GIDL components did not add up reliably in stacked "
                "transistors. The totals are exact.",
@@ -327,19 +407,21 @@ def build():
                "model's deep-subthreshold and junction behaviour, so they show orders of magnitude rather "
                "than precise values.",
            ]),
-           P("6. Reproducing these results", "h1"),
+           P("8. Reproducing these results", "h1"),
            P("Requirements: ngspice ≥ 42 on PATH, and Python 3 with numpy and matplotlib (plus "
              "reportlab for this report). The paper itself is not in the repository; get it from "
              "arxiv.org/abs/2608.13189."),
            P("cd repro &amp;&amp; python3 run_all.py &amp;&amp; python3 plot.py      # Part A, ≈45 min<br/>"
              "cd sky130 &amp;&amp; ./get_pdk.sh                               # or export SKY130A=/path/to/sky130A<br/>"
              "python3 flsl_k.py 1.8 1.2 0.9 &amp;&amp; python3 plot_k.py   # Part B, ≈25 min<br/>"
+             "python3 wells_check.py &amp;&amp; python3 plot_wells.py       # Part C, ≈10 min<br/>"
+             "python3 flsl_k.py --out results_tied_e.json 1.8 1.2 0.9 0.6 &amp;&amp; python3 fclk.py  # Part D<br/>"
              "python3 report/make_report.py                       # this PDF", "code"),
            ]
 
     doc = SimpleDocTemplate(OUT, pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm,
                             topMargin=18 * mm, bottomMargin=20 * mm,
-                            title="FLSL: FDSOI reproduction and SKY130 guard-count study")
+                            title="FLSL: FDSOI reproduction and SKY130 studies")
     doc.build(st, onFirstPage=footer, onLaterPages=footer)
     print(OUT)
 
