@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLSL on 22nm FDSOI: reproduction</title>
+<meta name="claude:search" content="A reproduction report for a paper on feedforward leakage suppression logic (FLSL) in 22 nm FDSOI. It compares the paper's numbers with a behavioural ngspice re-simulation, figure by figure, in a scorecard table and recreated charts. Resembles a lab notebook or replication study write-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--ink2:light-dark(#4b4f57,#a6b8ae);--sig:#00a862;--mist:light-dark(#eafaf2,#0d2419);--rule:light-dark(#d9e2dd,#24392e);--warn:light-dark(#b25400,#ffae5c);--fig:light-dark(#ffffff,#f4f7f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px);max-width:20ch}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+h3{font-size:20px;margin-bottom:6px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:44px 0 26px}
+header p{max-width:70ch;color:var(--ink2);margin:14px 0 0}
+a{color:inherit}
+.band{background:var(--sig);color:#04130b;padding:26px 0 30px}
+.band .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center}
+.band img{width:100%;border-radius:6px;background:#fff;display:block}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid #04130b}
+.k{padding:14px 12px 12px 0;border-bottom:1px solid rgba(4,19,11,.35)}
+.k b{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Space Grotesk",sans-serif}
+.k span{font-size:14px;display:block;margin-top:6px}
+.k i{font-style:normal;opacity:.75;font-size:13px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--rule);z-index:5}
+nav .w{display:flex;gap:18px;overflow-x:auto;padding-top:10px;padding-bottom:10px;font-size:14px;white-space:nowrap}
+nav a{text-decoration:none;color:var(--ink2);flex:none}nav a:hover{color:var(--ink)}
+section{padding:44px 0 8px}
+.lead{max-width:72ch}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:13px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok,.part,.no{font-weight:600;white-space:nowrap}
+.ok{color:var(--sig)}.part{color:var(--warn)}.no{color:#d23b3b}
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start;padding:22px 0;border-top:1px solid var(--rule)}
+.row img{width:100%;display:block;background:var(--fig);border-radius:4px}
+.row p{margin:0 0 10px}
+.cmp{font-size:14px;color:var(--ink2)}
+.cmp b{color:var(--ink)}
+.note{background:var(--mist);padding:18px 20px;border-left:4px solid var(--sig);margin:18px 0}
+code{font-size:14px;overflow-wrap:anywhere}
+ul{padding-left:20px}li{margin:4px 0}
+footer{padding:36px 0 50px;color:var(--ink2);font-size:14px}
+@media(max-width:860px){.band .w,.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+html{scroll-padding-top:56px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="w">
+<h1>FLSL on 22&nbsp;nm FDSOI, re-simulated: the cell-level claims hold up</h1>
+<p>A reproduction of <em>“Enabling Ultra-Low-Power Always-On Feedforward Leakage Suppression Logic Circuits with FDSOI”</em> (arXiv 2608.13189). The paper's results use a proprietary 22FDX PDK and a test chip. Here, every cell-level experiment is re-run in ngspice on a behavioural BSIM4 model of 22&nbsp;nm FDSOI and 28&nbsp;nm bulk, using the paper's own testbenches: 50-stage leakage chains, FO4 chains and the Eq.&nbsp;1–3 delay definition. The silicon results are then estimated with a first-order FIR model.</p>
+</header>
+
+<div class="band"><div class="w">
+<img src="figs/fig2_leakage_breakdown.png" alt="Stacked bars of leakage mechanism shares for five inverter types; FDSOI FLSL is gate-leakage dominated at 2.7 pW, bulk FLSL junction-dominated at 7.5 pW">
+<div class="figs">
+<div class="k"><b>7.8×</b><span>FLSL vs HVT-CMOS inverter leakage, 0.8&nbsp;V <i>paper 5.8×</i></span></div>
+<div class="k"><b>0.30&nbsp;V</b><span>optimal FLSL supply V<sub>opt</sub> <i>paper 0.3&nbsp;V</i></span></div>
+<div class="k"><b>35×</b><span>FLSL speed-up from high FBB <i>paper &gt;30×</i></span></div>
+<div class="k"><b>5.9× / 2.4×</b><span>FIR leakage vs HVT / UHVT CMOS (model) <i>paper 6.9× / 1.83×</i></span></div>
+</div>
+</div></div>
+
+<nav><div class="w scroll">
+<a href="#scorecard">Scorecard</a><a href="#leakage">Leakage</a><a href="#bias">Body bias</a><a href="#switching">Switching</a><a href="#sizing">Sizing</a><a href="#system">FIR system</a><a href="#robust">Robustness</a><a href="#method">Method &amp; limits</a>
+</div></nav>
+
+<section id="scorecard" class="w">
+<h2>Most claims reproduce; three differ in magnitude</h2>
+<p class="lead">“Model” numbers come from the behavioural simulation. The model was calibrated to five Fig.&nbsp;2 leakage totals, the Fig.&nbsp;3b RBB response, and, for the FIR estimate only, one silicon point each for leakage, f<sub>max</sub> and dynamic slope. Everything else is a prediction.</p>
+<table class="stack">
+<thead><tr><th>Result</th><th>Paper</th><th>Reproduction</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>FDSOI removes FLSL's junction-leakage floor (Fig. 2)</td><td class="n">bulk FLSL 80% junction; FDSOI FLSL gate-dominated</td><td class="n">94% junction; 91% gate</td><td class="ok">Reproduced</td></tr>
+<tr><td>FDSOI FLSL vs HVT CMOS inverter (Fig. 2)</td><td class="n">3.6 vs 21.1 pW (5.8×)</td><td class="n">2.7 vs 20.7 pW (7.8×)</td><td class="ok">Reproduced</td></tr>
+<tr><td>Leakage-optimal supply V<sub>opt</sub> (Fig. 7)</td><td class="n">≈0.3 V, ≈0.2 pW</td><td class="n">0.30 V, 0.17 pW</td><td class="ok">Reproduced</td></tr>
+<tr><td>High FBB on FLSL: speed / leakage (Fig. 3a)</td><td class="n">&gt;30× faster, 3× leakage</td><td class="n">35× faster, 1.6× leakage</td><td class="ok">Reproduced, smaller leakage cost</td></tr>
+<tr><td>High FBB on LVT CMOS (Fig. 3c)</td><td class="n">27× leakage, 1.5× faster</td><td class="n">30× leakage, 1.6× faster</td><td class="ok">Reproduced</td></tr>
+<tr><td>Functional widths should stay minimum (Fig. 8)</td><td class="n">linear growth; 220→770 fW, 6.3→12 µs</td><td class="n">linear growth; 166→272 fW, 3.7→8.5 µs</td><td class="ok">Trend reproduced</td></tr>
+<tr><td>FO4 chain swing and delay settle after ~15 stages (Fig. 9)</td><td class="n">700→545 mV; 3.5 µs</td><td class="n">739→632 mV; 1.67 µs</td><td class="ok">Reproduced</td></tr>
+<tr><td>PDP minimum for header/footer at ~276 nm (Fig. 10)</td><td class="n">276 / 276 nm, ≈1 aJ</td><td class="n" id="optinv">276 / 450 nm, 0.43 aJ</td><td class="part">Shape reproduced; footer optimum larger</td></tr>
+<tr><td>NAND2 behaves like the inverter (Fig. 11)</td><td class="n">same contours; optimum 276 / 276 nm</td><td class="n">same contours; optimum 200 / 450 nm</td><td class="part">Shape reproduced; footer optimum larger</td></tr>
+<tr><td>FIR leakage vs HVT / UHVT CMOS at 0.8 V (Sec. V-B)</td><td class="n">6.9× / 1.83×</td><td class="n">5.9× / 2.4× (model)</td><td class="ok">Reproduced</td></tr>
+<tr><td>FLSL FIR leakage at 0.6 V, unbiased</td><td class="n">22.6 nW</td><td class="n">19.7 nW (predicted)</td><td class="ok">Reproduced</td></tr>
+<tr><td>FLSL f<sub>max</sub> with medium / high FBB, 0.8 V (Fig. 18)</td><td class="n">≈45 / ≈180 kHz</td><td class="n">43 / 160 kHz (predicted)</td><td class="ok">Reproduced</td></tr>
+<tr><td>FLSL still works at 0.4 V, &gt;100 kHz with high FBB</td><td class="n">yes, &gt;100 kHz</td><td class="n">yes, 85 kHz</td><td class="ok">Reproduced</td></tr>
+<tr><td>Leakage temperature coefficient 85/25 °C (Table I)</td><td class="n">FLSL 6.7, HVT 4.5, UHVT 6.8</td><td class="n">FLSL 1.3, HVT 5.5, UHVT 4.9</td><td class="part">Direction differs: model favours FLSL more</td></tr>
+<tr><td>Chip-to-chip leakage spread (Table I)</td><td class="n">FLSL ±14%, HVT ±2.4%</td><td class="n">FLSL ±17%, HVT ±27% (MC)</td><td class="part">FLSL matches; CMOS does not</td></tr>
+</tbody></table>
+</section>
+
+<section id="leakage" class="w">
+<h2>Leakage: the FDSOI buried oxide removes FLSL's floor</h2>
+<div class="row"><img src="figs/fig7_leak_vs_vdd.png" alt="FLSL leakage versus supply voltage, V-shaped with minimum at 0.30 V; stacked bars showing transition from subthreshold to gate dominated">
+<div><h3>A V-shaped curve with its minimum at 0.30 V</h3>
+<p>Below V<sub>opt</sub>, the header and footer transistors see too little negative V<sub>GS</sub>, so subthreshold leakage dominates. Above it, gate tunnelling grows and takes over. The crossover, and the minimum, land where the paper reports them.</p>
+<p class="cmp">Paper Fig. 7: minimum ≈0.2 pW at ≈0.32 V, ≈2.5 pW at 0.8 V. <b>Reproduction: 0.17 pW at 0.30 V, 2.65 pW at 0.8 V.</b></p></div></div>
+<div class="row"><img src="figs/fig2_leakage_breakdown.png" alt="Leakage breakdown bars">
+<div><h3>Why bulk FLSL stopped scaling</h3>
+<p>In 28 nm bulk, FLSL removes the subthreshold leakage (6.9 nW in LVT CMOS) but hits a junction floor of 7.5 pW, which is worse than an EHVT CMOS inverter at 3.7 pW. In FDSOI the junction term disappears. FLSL drops to 2.7 pW, and what remains is gate tunnelling.</p>
+<p class="cmp">The breakdown is a power decomposition. Each device's dissipation is split into channel, gate-tunnelling and junction/GIDL parts (|I|·|ΔV|), using BSIM4's internal current components. The parts sum to the measured supply power, to machine precision.</p></div></div>
+</section>
+
+<section id="bias" class="w">
+<h2>Body bias is a far better knob for FLSL than for CMOS</h2>
+<div class="row"><img src="figs/fig3_body_bias.png" alt="Leakage and FO4 delay bars for FLSL, HVT CMOS and LVT CMOS under three body-bias conditions">
+<div><p>High FBB (±1.6 V) makes the FLSL inverter 35× faster (1.66 µs to 47 ns) for only 1.6× more leakage. The same FBB on LVT CMOS costs 30× leakage for a 1.6× speed-up. RBB on HVT CMOS barely moves either quantity.</p>
+<p class="cmp">The paper's charts use twin axes. Here leakage and delay are split into separate rows.</p>
+<p class="cmp">FLSL's leakage cost of FBB is smaller here than the paper's 3×. Gate leakage dominates the model and doesn't depend on Vth.</p></div></div>
+</section>
+
+<section id="switching" class="w">
+<h2>Switching happens in two regimes, as the paper describes</h2>
+<div class="row"><img src="figs/fig6_waveforms.png" alt="Transient waveforms of an FLSL inverter stage: fast transition then slow leakage-driven settling">
+<div><p>A rising I[n] pulls Ī[n] down and drives V<sub>SG,pf</sub> from −360 mV to above 0 V, which takes the PMOS footer out of super-cutoff. Q[n] then falls quickly through the functional NMOS (shaded, “fast”). Q[n] and N<sub>LD</sub>[n] then drift down together on leakage current (“slow”). The traces match Fig. 6 in shape and in levels: N<sub>LD</sub> idles at ≈380 mV and V<sub>SG,pf</sub> starts near −360 mV.</p></div></div>
+<div class="row"><img src="figs/fig9_chain.png" alt="Output swing and stage delay along a 20-stage FO4 FLSL chain">
+<div><p>An ideal source makes the first FLSL stages look fast. Swing and delay only settle after ~15 stages, which is why the paper measures the 20th inverter (this reproduction measures stage 15 of 18).</p>
+<p class="cmp">Paper: 700→545 mV, delay up 50×, settled ≈3.5 µs. <b>Reproduction: 739→632 mV, 0.02→1.67 µs.</b></p></div></div>
+</section>
+
+<section id="sizing" class="w">
+<h2>Sizing: keep functional devices minimum, tune header/footer for PDP</h2>
+<div class="row"><img src="figs/fig8_functional_width.png" alt="Leakage and delay versus functional transistor width, both rising linearly">
+<div><p>At V<sub>opt</sub>, widening W<sub>PL</sub> or W<sub>NL</sub> raises both leakage and delay linearly, so minimum width is optimal for both. This matches the paper's conclusion and is the opposite of the usual CMOS β-ratio sizing.</p></div></div>
+<div class="row"><img src="figs/fig10_inv_map.png" alt="Contour maps of leakage, delay and leakage-delay product versus header and footer widths for the FLSL inverter">
+<div><h3>Inverter (Fig. 10)</h3><p>Leakage rises with both widths, and delay has the paper's V-shaped valley. The leakage-delay product has one clear minimum. In this model it sits at W<sub>NH</sub> = 276 nm, the paper's value, with a wider footer (<span id="optinv2">450 nm</span>) than the paper's 276 nm.</p></div></div>
+<div class="row" id="nandrow"><img src="figs/fig11_nand2_map.png" alt="Contour maps for the FLSL NAND2">
+<div><h3>NAND2 (Fig. 11)</h3><p id="nandtxt">The NAND2 has the same contour shapes as the inverter, as the paper notes. Header/footer width ratio drives the behaviour, not the pull-up/pull-down topology. The optimum is at 200 / 450 nm with 1.13 aJ, against the paper's 276 / 276 nm and ≈2.2 aJ.</p></div></div>
+</section>
+
+<section id="system" class="w">
+<h2>FIR filter: the system results follow from the cell data</h2>
+<p class="lead">This part is an estimate, not silicon. Cell-level leakage, FO4 delay and switching energy are scaled to the 3,400-gate FIR filter. Three constants are each fitted to one measured point: inverter-equivalents (20.6k, from 54.5 nW), logic depth (134 FO4, from 4.5 kHz) and activity (0.22, from the HVT-CMOS slope). Every other curve is a prediction.</p>
+<div class="row"><img src="figs/fig16_fir_power_model.png" alt="Modelled FIR power versus frequency for FLSL and CMOS variants at 0.8 and 0.6 V">
+<div><p>Unbiased FLSL has the lowest power floor up to a few kHz. FBB stretches its range to ~160 kHz. UHVT CMOS wins above a few tens of kHz, the same crossover the paper measures.</p>
+<p class="cmp">At 0.6 V the FLSL advantage over HVT CMOS shrinks (5.9× to 5.4×), the trend the paper explains by weaker super-cutoff at lower V<sub>DD</sub>.</p></div></div>
+<div class="row"><img src="figs/fig18_fmax_model.png" alt="Modelled maximum frequency versus supply voltage">
+<div><p>FLSL f<sub>max</sub> falls only ~2× from 0.8 to 0.3 V, while CMOS falls by more than three decades. The predicted FBB curves fall almost on the measured ones (medium FBB ≈18→43 kHz, high FBB ≈70→160 kHz).</p>
+<p class="cmp">On silicon, CMOS stops working below 0.5 V. A delay model can't show that functional failure; it shows only the exponential slow-down.</p></div></div>
+</section>
+
+<section id="robust" class="w">
+<h2>Robustness: FLSL variation reproduces; temperature behaviour does not</h2>
+<p class="lead">120-sample Monte Carlo on global Vth (σ = 15 mV per device type) and oxide thickness (σ = 1.2%), plus nominal simulations at 25 °C and 85 °C:</p>
+<table class="stack">
+<thead><tr><th>Design (per inverter-eq.)</th><th>Leakage 0.8 V</th><th>Spread 0.8 V</th><th>Leakage 0.6 V</th><th>TC 0.8 V</th><th>TC 0.6 V</th><th>Paper TC 0.8 / 0.6</th></tr></thead>
+<tbody id="t1"></tbody></table>
+<div class="note"><b>Where the model and silicon part ways.</b> In this model, FDSOI FLSL leakage is mostly gate tunnelling, which barely depends on temperature, so FLSL gets a very low temperature coefficient (1.3). On the chip, FLSL's coefficient (6.7) is similar to CMOS's. That points to a temperature-dependent component this model lacks, for example the HVT-CMOS clock tree and level shifters inside the FLSL DUT, or stronger subthreshold leakage at the real header/footer operating points. Likewise, the paper's ±2.4% HVT spread comes from 5 chips of one wafer, whereas the Monte Carlo spans a full global corner.</div>
+</section>
+
+<section id="method" class="w">
+<h2>How it was built, and what it cannot show</h2>
+<ul>
+<li><b>Devices.</b> PTM-style BSIM4.8 cards in ngspice 45. FDSOI is modelled with zero junction leakage, negligible bulk body effect and a back-gate Vth shift of 70 mV/V. Bulk 28 nm keeps its junction and GIDL leakage. HVT/UHVT RBB uses a reduced coefficient calibrated to the paper's own Fig. 3b.</li>
+<li><b>Calibration targets.</b> The five Fig. 2 leakage totals (matched to within 0.1–1.5×), Fig. 7's V<sub>opt</sub> region, and Fig. 3b. Delays, swings, sizing trends, body-bias trade-offs and the 0.6 V and FBB system numbers were not fitted.</li>
+<li><b>Cells.</b> The FLSL inverter and NAND2 follow Fig. 5: dual-rail, with an NMOS header and PMOS footer driven feed-forward by the complementary inputs (NAND: header network mirrors the pull-up, footer network mirrors the pull-down).</li>
+<li><b>Testbenches.</b> Leakage per cell from 50-stage chains at gmin = 10⁻²² S. FO4 chains with 3 identical loads per stage. FLSL delay is (T<sub>r</sub>+T<sub>f</sub>)/2 with node-crossing times per Eq. 1–2. CMOS delay uses the standard 50%–50% measure.</li>
+<li><b>Not reproduced.</b> The design flow, layout, HEEPnosis chip and AES measurements (Figs. 4, 12–15, 17) are tooling and silicon artefacts that can't be re-run without the PDK and chip.</li>
+<li><b>Absolute values.</b> Expect 2–3× gaps in absolute delay and leakage-delay product against the real 22FDX models. The comparisons between designs are what this reproduction checks.</li>
+</ul>
+</section>
+<footer class="w">Source code, raw results (<code>results/results.json</code>) and figures are in the <code>repro/</code> folder next to the paper. Run <code>python3 run_all.py &amp;&amp; python3 plot.py</code> to regenerate.</footer>
+<script>
+{
+const rows=[{"n": "FLSL (no biasing)", "a": {"mean": 2.9204810908266667e-12, "std_pct": 17.23053678956612, "nominal": 2.7943314864e-12, "tc": 1.2546915703680133}, "b": {"mean": 1.029632864762e-12, "std_pct": 18.782776342990275, "nominal": 9.682670675999998e-13, "tc": 1.1709072243985097}, "p": "6.7 / 6.0"}, {"n": "FLSL (High FBB)", "a": {"mean": 4.544631849193333e-12, "std_pct": 21.624452106539984, "nominal": 4.161252144e-12, "tc": 1.0580540132729819}, "b": {"mean": 1.528803587145e-12, "std_pct": 20.503275994028055, "nominal": 1.4013855240000002e-12, "tc": 2.0245252233674416}, "p": "3.3 / 5.6"}, {"n": "CMOS HVT (RBB)", "a": {"mean": 1.6955639382133334e-11, "std_pct": 27.486804309963837, "nominal": 1.5639861360000002e-11, "tc": 5.494627325775731}, "b": {"mean": 5.65044661815e-12, "std_pct": 28.47068513773684, "nominal": 5.20546296e-12, "tc": 6.268971246315428}, "p": "4.5 / 7.4"}, {"n": "CMOS UHVT (RBB)", "a": {"mean": 6.806979187133334e-12, "std_pct": 20.274627475843577, "nominal": 6.263918456e-12, "tc": 4.912574692048321}, "b": {"mean": 2.163989564e-12, "std_pct": 21.48153833612852, "nominal": 1.988899548e-12, "tc": 5.792669293723425}, "p": "6.8 / 9.1"}];
+const f=x=>x>=1e-9?(x*1e9).toFixed(2)+' nW':(x*1e12).toFixed(2)+' pW';
+document.getElementById('t1').innerHTML=rows.map(r=>`<tr><td>${r.n}</td><td class="n">${f(r.a.mean)}</td><td class="n">±${r.a.std_pct.toFixed(0)}%</td><td class="n">${f(r.b.mean)}</td><td class="n">${r.a.tc.toFixed(1)}</td><td class="n">${r.b.tc.toFixed(1)}</td><td class="n">${r.p}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

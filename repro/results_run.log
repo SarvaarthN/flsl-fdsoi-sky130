@@ -1,0 +1,10 @@
+[    4.3s] fig2 [('28nm EHVT CMOS', '3.66pW'), ('28nm LVT FLSL', '7.54pW'), ('28nm LVT CMOS', '6.85e+03pW'), ('22nm FDSOI HVT CMOS', '20.7pW'), ('22nm FDSOI LVT FLSL', '2.65pW')]
+[   27.0s] fig3 {'flsl': [('High FBB', '4.16pW', '4.67e-08s'), ('Medium FBB', '3.84pW', '1.75e-07s'), ('No biasing', '2.65pW', '1.66e-06s')], 'hvt_cmos': [('High RBB', '15.6pW', '2.43e-11s'), ('Medium RBB', '17.3pW', '2.36e-11s'), ('No biasing', '20.7pW', '2.27e-11s')], 'lvt_cmos': [('High FBB', '1.06e+04pW', '8.71e-12s'), ('Medium FBB', '3.01e+03pW', '1.01e-11s'), ('No biasing', '353pW', '1.36e-11s')]}
+[   37.6s] fig7 Vopt = 0.3 min 0.166 pW
+[   44.9s] fig6/9 done, converged delay 1.67 us, swing 632 mV
+[   89.7s] fig8 {'wpl': ('166->272 fW', '3.74->8.50 us'), 'wnl': ('166->576 fW', '3.74->9.85 us')}
+[  267.3s] celldata done
+[  286.1s] table1 {'FLSL (no biasing)': {'0.8': '2.92pW ±17% TC1.3', '0.6': '1.03pW ±19% TC1.2'}, 'FLSL (High FBB)': {'0.8': '4.54pW ±22% TC1.1', '0.6': '1.53pW ±21% TC2.0'}, 'CMOS HVT (RBB)': {'0.8': '17pW ±27% TC5.5', '0.6': '5.65pW ±28% TC6.3'}, 'CMOS UHVT (RBB)': {'0.8': '6.81pW ±20% TC4.9', '0.6': '2.16pW ±21% TC5.8'}}
+[  929.1s] fig10/11 flsl_inv opt WNH=276 WPF=450 nm PDP=0.426 aJ
+[ 2515.3s] fig10/11 flsl_nand2 opt WNH=200 WPF=450 nm PDP=1.13 aJ
+[ 2515.3s] all done

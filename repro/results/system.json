@@ -1,0 +1,23 @@
+{
+ "cal": {
+  "n_inv_eq": 20564.712743801905,
+  "logic_depth_fo4": 133.93208392066748,
+  "activity": 0.21778600938844905
+ },
+ "ratios": {
+  "0.8": {
+   "FLSL w/o FBB": 1.0,
+   "FLSL medium FBB": 1.449685506717258,
+   "FLSL high FBB": 1.5696605935837034,
+   "CMOS HVT RBB": 5.90145488255119,
+   "CMOS UHVT RBB": 2.3635906563761533
+  },
+  "0.6": {
+   "FLSL w/o FBB": 1.0,
+   "FLSL medium FBB": 1.284547106962603,
+   "FLSL high FBB": 1.4608589395553433,
+   "CMOS HVT RBB": 5.4269219412439575,
+   "CMOS UHVT RBB": 2.073514307507192
+  }
+ }
+}

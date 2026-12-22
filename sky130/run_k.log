@@ -1,0 +1,12 @@
+VDD=1.2 k=3: leak 0.02165 pW (channel 0.00437, junction 0.00966, gidl 0.000163, check 0.6555), levels 0.050-0.053 V, delay nan ns, LDP nan zJ
+VDD=1.8 k=3: leak 0.05762 pW (channel 0.00776, junction 0.0145, gidl 0.0605, check 1.4352), levels 0.153-0.156 V, delay nan ns, LDP nan zJ
+VDD=1.2 k=0: leak 7.55 pW (channel 7.55, junction 0.00112, gidl 0.00458, check 1.0001), levels 0.000-1.200 V, delay 0.1975 ns, LDP 1.491 zJ
+VDD=1.8 k=0: leak 22.78 pW (channel 20.7, junction 0.00168, gidl 2.07, check 1.0000), levels 0.000-1.800 V, delay 0.07213 ns, LDP 1.643 zJ
+VDD=0.9 k=0: leak 4.104 pW (channel 4.1, junction 0.000841, gidl 1.4e-05, check 1.0000), levels 0.000-0.900 V, delay 0.8194 ns, LDP 3.363 zJ
+VDD=0.9 k=3: leak 0.0175 pW (channel 0.00314, junction 0.00725, gidl 6.16e-07, check 0.5939), levels 0.028-0.028 V, delay nan ns, LDP nan zJ
+VDD=1.2 k=1: leak 0.004018 pW (channel 0.000225, junction 0.00545, gidl 0.000209, check 1.4638), levels 0.006-0.548 V, delay 5.571e+07 ns, LDP 2.238e+05 zJ
+VDD=0.9 k=1: leak 0.006392 pW (channel 0.000158, junction 0.00409, gidl 6.09e-07, check 0.6654), levels 0.002-0.461 V, delay 5.307e+07 ns, LDP 3.392e+05 zJ
+VDD=1.8 k=1: leak 0.09953 pW (channel 0.00176, junction 0.00817, gidl 0.0822, check 0.9257), levels 0.024-0.737 V, delay 9.049e+07 ns, LDP 9.006e+06 zJ
+VDD=1.2 k=2: leak 0.01587 pW (channel 0.00233, junction 0.00767, gidl 0.00017, check 0.6409), levels 0.018-0.234 V, delay 2.089e+08 ns, LDP 3.315e+06 zJ
+VDD=0.9 k=2: leak 0.006344 pW (channel 0.00215, junction 0.00576, gidl 5.79e-07, check 1.2468), levels 0.008-0.167 V, delay 1.725e+08 ns, LDP 1.094e+06 zJ
+VDD=1.8 k=2: leak 0.07211 pW (channel 0.00486, junction 0.0114, gidl 0.0656, check 1.1360), levels 0.082-0.302 V, delay 4.376e+08 ns, LDP 3.155e+07 zJ

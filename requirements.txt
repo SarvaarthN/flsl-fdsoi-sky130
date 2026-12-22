@@ -1,0 +1,4 @@
+numpy
+matplotlib
+# plus ngspice (>= 42) on PATH
+reportlab

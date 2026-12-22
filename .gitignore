@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+# arXiv paper: not redistributed, see README for the link
+2608.13189v1.pdf
+# SKY130 PDK copy (53 MB): fetch with sky130/get_pdk.sh
+sky130/sky130A/
+# generated at runtime with machine-specific paths
+sky130/fet_tt.spice
+report/build/
