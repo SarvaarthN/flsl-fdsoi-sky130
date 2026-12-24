@@ -25,18 +25,25 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PDK = os.environ.get("SKY130A", os.path.join(HERE, "sky130A"))
-LIB = os.path.join(HERE, "fet_tt.spice")
+# Process corner (tt | ff | ss) and temperature, from the environment; defaults reproduce all earlier
+# results. Only the transistor models change with the corner (the well-diode multipliers stay TT).
+CORNER = os.environ.get("CORNER", "tt")
+TEMP = float(os.environ.get("TEMP", 25))
+LIB = os.path.join(HERE, f"fet_{CORNER}.spice")
 _REF = os.path.join(PDK, "libs.ref", "sky130_fd_pr", "spice")
 _LIB_TEXT = (
-    "* Minimal SKY130 TT corner: 1.8V nfet/pfet only (extracted from sky130.lib.spice tt)\n"
+    f"* Minimal SKY130 {CORNER} corner: 1.8V nfet/pfet, LVT, native (extracted from sky130.lib.spice {CORNER})\n"
     ".param mc_mm_switch=0\n.param mc_pr_switch=0\n"
     # TT values of the well-diode capacitance multipliers (corners/tt/nonfet.spice)
     + "".join(f".param sky130_fd_pr__model__parasitic__diode_{d}__{a}junction_mult={v}\n" for d, a, v in (
         ("ps2nw", "a", 0.98286), ("ps2nw", "p", 0.98954), ("ps2dn", "a", 0.9858), ("ps2dn", "p", 1.0116),
         ("pw2dn", "a", 0.982), ("pw2dn", "p", 0.96304)))
     + "".join(f'.include "{os.path.join(_REF, f)}"\n' for f in (
-        "sky130_fd_pr__nfet_01v8__tt.pm3.spice", "sky130_fd_pr__nfet_01v8__mismatch.corner.spice",
-        "sky130_fd_pr__pfet_01v8__tt.corner.spice", "sky130_fd_pr__pfet_01v8__mismatch.corner.spice"))
+        f"sky130_fd_pr__nfet_01v8__{CORNER}.pm3.spice", "sky130_fd_pr__nfet_01v8__mismatch.corner.spice",
+        f"sky130_fd_pr__pfet_01v8__{CORNER}.corner.spice", "sky130_fd_pr__pfet_01v8__mismatch.corner.spice",
+        f"sky130_fd_pr__nfet_01v8_lvt__{CORNER}.corner.spice", "sky130_fd_pr__nfet_01v8_lvt__mismatch.corner.spice",
+        f"sky130_fd_pr__pfet_01v8_lvt__{CORNER}.corner.spice", "sky130_fd_pr__pfet_01v8_lvt__mismatch.corner.spice",
+        f"sky130_fd_pr__nfet_03v3_nvt__{CORNER}.corner.spice", "sky130_fd_pr__nfet_03v3_nvt__mismatch.corner.spice"))
     + f'.include "{os.path.join(PDK, "libs.tech", "ngspice", "all.spice")}"\n')
 if not os.path.exists(LIB) or open(LIB).read() != _LIB_TEXT:
     with open(LIB, "w") as f:
@@ -47,8 +54,15 @@ N, P = "sky130_fd_pr__nfet_01v8", "sky130_fd_pr__pfet_01v8"
 SPICEINIT = "set ngbehavior=hsa\nset skywaterpdk\nset ng_nomodcheck\noption noinit\noption klu\n"
 
 
-def fet(name, typ, d, g, s, b):
-    return f"X{name} {d} {g} {s} {b} {typ} w={W} l={L} ad={AD:.4f} as={AD:.4f} pd={PD:.3f} ps={PD:.3f}\n"
+# Guard devices (NMOS headers / PMOS footers): model, width and length. Defaults = the core devices.
+# guard_speed.py changes these to study guard sizing and low-Vt guards.
+GUARD = dict(n=N, p=P, wn=W, ln=L, wp=W, lp=L)
+CORE = dict(n=N, p=P, wn=W, ln=L, wp=W, lp=L)  # pull-up PMOS / pull-down NMOS
+
+
+def fet(name, typ, d, g, s, b, w=W, l=L):
+    ad, pd = w * 0.29, 2 * (w + 0.29)
+    return f"X{name} {d} {g} {s} {b} {typ} w={w} l={l} ad={ad:.4f} as={ad:.4f} pd={pd:.3f} ps={pd:.3f}\n"
 
 
 # Isolated-well guards (wells="iso"): each NMOS header sits in its own p-well inside a deep n-well
@@ -81,7 +95,7 @@ def flsl_inv(x, i, ib, q, qb, k, wells="tied"):
         for j in range(k):  # NMOS header stack
             nxt = f"{x}_h{tag}{j+1}"
             bh = (ab if wells == "dt" else nxt) if iso_h else "0"
-            out += fet(f"{x}{tag}h{j}", N, top, ab, nxt, bh)
+            out += fet(f"{x}{tag}h{j}", GUARD["n"], top, ab, nxt, bh, GUARD["wn"], GUARD["ln"])
             if iso_h:
                 out += f"C{x}{tag}h{j} {bh} vdd {C_PW:.4g}\n"
             top = nxt
@@ -91,11 +105,11 @@ def flsl_inv(x, i, ib, q, qb, k, wells="tied"):
         for j in range(k):  # PMOS footer stack, N_LD -> ... -> GND
             lo = nodes[j + 1] if j + 1 < k else "0"
             bf = (ab if wells == "dt" else nodes[j]) if iso_f else "vdd"
-            out += fet(f"{x}{tag}f{j}", P, nodes[j], ab, lo, bf)
+            out += fet(f"{x}{tag}f{j}", GUARD["p"], nodes[j], ab, lo, bf, GUARD["wp"], GUARD["lp"])
             if iso_f:
                 out += f"C{x}{tag}f{j} 0 {bf} {C_NW:.4g}\n"
-        out += fet(f"{x}{tag}pu", P, y, a, top, "vdd")
-        out += fet(f"{x}{tag}pd", N, y, a, nld, "0")
+        out += fet(f"{x}{tag}pu", CORE["p"], y, a, top, "vdd", CORE["wp"], CORE["lp"])
+        out += fet(f"{x}{tag}pd", CORE["n"], y, a, nld, "0", CORE["wn"], CORE["ln"])
     return out
 
 
@@ -110,7 +124,7 @@ def run(net, files):
             raise RuntimeError(r.stdout[-2500:] + r.stderr[-2500:])
 
 
-HEAD = ("* flsl k-sweep\n.include {lib}\n.options gmin=1e-22 abstol={abstol} vntol=1e-9 reltol=1e-5 temp=25 tnom=25 "
+HEAD = ("* flsl k-sweep\n.include {lib}\n.options gmin=1e-22 abstol={abstol} vntol=1e-9 reltol=1e-5 temp=" + f"{TEMP:g}" + " tnom=25 "
         "itl1=3000 itl4=300\nvdd vdd 0 {vdd}\n")
 
 

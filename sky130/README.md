@@ -1,11 +1,11 @@
 # FLSL in SKY130: what I did, why, and what it shows
 
-This folder holds three ngspice studies of the **feedforward leakage suppression logic (FLSL)**
+This folder holds five ngspice studies of the **feedforward leakage suppression logic (FLSL)**
 inverter in the open SkyWater 130 nm process. They follow on from the 22 nm FDSOI paper
 reproduction in [`../repro`](../repro). The full write-up, with both parts, is
 [`../report/FLSL_report.pdf`](../report/FLSL_report.pdf).
 
-All three studies use the same setup:
+Studies 1–3 use the same setup (Studies 4–5 change the devices, corner and temperature):
 
 | Setting | Value |
 |---|---|
@@ -66,10 +66,11 @@ take milliseconds to switch.
 - **Leakage × delay is lowest for plain CMOS (k = 0),** by 5–7 orders of magnitude. Among
   guarded designs, k = 1 is best. Guards in SKY130 are very slow for three reasons: the
   thresholds are high, the body effect (bodies tied to the rails) raises them further, and each
-  guard is driven by the previous stage's degraded swing.
+  guard is driven by the previous stage's degraded swing. Study 4 shows the last reason is the
+  main one, and that it can be fixed with different devices.
 
-After Study 1, the open questions were whether the guards could be made faster (Study 2), and
-whether leakage × delay is even the right yardstick for an always-on block (Study 3).
+After Study 1, the open questions were whether the guards could be made faster (Studies 2 and 4),
+and whether leakage × delay is even the right yardstick for an always-on block (Study 3).
 
 ---
 
@@ -185,6 +186,126 @@ consistently for rising and falling edges (113 vs 114 fJ at 1.2 V, k = 1).
 
 ---
 
+## Study 4: why is it so slow, and do other devices fix it? (`guard_speed.py`, `guard_check.py`, `fclk_devices.py`)
+
+**Question.** Published bulk FLSL chips run at kHz, but Studies 1 and 3 found tens of ms per
+stage. Is that a limit of FLSL in bulk, or of our device choice?
+
+**What limits the speed.** I probed the node voltages inside the 18-stage chain at 1.2 V:
+- The logic high settles at only **≈0.5 V**, about one threshold.
+- Each pull-up PMOS takes its source from the NMOS header, so its gate-source voltage never
+  exceeds that weak high.
+- Each pull-down NMOS is gated by the same weak high.
+- So every device in the switching path is subthreshold, and the drive is a few fA. Even the
+  steep part of a transition is slow: 0.05 → 0.2 V takes about 30 ms.
+- That is also why the delay barely changes with VDD (56 / 53 / 61 ms at 1.2 / 0.9 / 0.6 V): the
+  levels, not the supply, set the drive.
+
+**Variants simulated.** `flsl_k.py` gained `GUARD` and `CORE` settings for device type and size;
+the defaults reproduce Studies 1–3 exactly. Results at TT, 25 °C, 1.2 V:
+
+| Variant | Logic levels | Leakage/gate | Delay/stage | vs standard |
+|---|---|---|---|---|
+| Standard FLSL | 0.006 – 0.55 V | 4.0 fW | 56 ms | 1× |
+| Guards 4× / 10× wider | up to 0.65 / 0.90 V | 14 / 28 fW | 42 / 20 ms | 1.3× / 2.7× |
+| LVT core only | 0.006 – 0.32 V | 5.2 fW | 29 ms | fails at ≤ 0.9 V |
+| Native-Vt NMOS headers only | 0.03 – 1.20 V | 17.5 fW | 0.69 ms | 81× |
+| LVT guards / all-LVT | 0 – 1.18 V | 7.1 / 6.4 fW | 2.7 / 2.6 ms | ≈21× |
+| **Native headers + LVT footers and core** | **0 – 1.20 V** | **5.3 fW** | **4.0 µs** | **≈14,000×** |
+| CMOS / LVT CMOS | 0 – 1.20 V | 7.6 pW / 2.6 nW | 0.20 ns | |
+
+The native NMOS is `nfet_03v3_nvt` (1.0/0.5 µm). The LVT PMOS minimum length is 0.35 µm.
+Full results for all supplies are in [`guard_speed.json`](guard_speed.json) and
+[`guard_speed.log`](guard_speed.log).
+
+- **Wider guards barely help.** The high level only partly recovers.
+- **Each low-threshold change fixes one side.**
+  - Native headers lift the high level, but the standard PMOS footer still pulls down slowly.
+  - LVT devices restore the swing, but the header keeps a real threshold.
+  - Together they put the whole switching path in strong inversion, which is why the gains
+    multiply.
+
+**Checks** ([`guard_check.log`](guard_check.log)):
+- **Physical-solution check.** Every variant passes: the DC solution is identical at gmin
+  10⁻²² and 10⁻²⁰ S, supply power is positive, and all nodes are within the rails. A comparison
+  at 10⁻¹⁶ S is meaningless here, because that gmin itself injects fW.
+- **Clocked test.** A square wave drives the chain, and stage 15 must cover 30 → 70% of its own
+  settled swing every period. This doesn't depend on how delay is defined. The fastest passing
+  clock rates:
+
+  | Variant | Passes |
+  |---|---|
+  | Standard FLSL | 0.3 Hz |
+  | LVT guards / all-LVT | 3–10 Hz |
+  | Native headers + LVT | **10 kHz** at 0.6 and 0.9 V; 1 kHz at 1.2 V |
+
+  Native + LVT fails 1 kHz at 1.8 V, where the swing has a slow final tail.
+
+**Lowest power at a required clock, redone** ([`fclk_devices.png`](fclk_devices.png),
+[`fclk_devices.json`](fclk_devices.json)). This uses the same block as Study 3, with LVT CMOS
+added as a fair rival.
+
+- FLSL is now the lowest-power choice up to **≈1.35 kHz**, instead of 0.12 Hz. It wins by:
+
+  | Required clock | FLSL power advantage over the best CMOS |
+  |---|---|
+  | 0.01 Hz | 740× |
+  | 1 Hz | 220× |
+  | 10 Hz | 52× |
+  | 100 Hz | 8× |
+  | 1 kHz | about equal |
+
+- The crossover holds for a 20-stage block, for activity 0.01, and with FLSL switching energy set
+  to 0.
+- The old 20 pJ upper bound on switching energy no longer applies: for native + LVT it is now
+  measured at 5–46 fJ.
+
+![Lowest power vs clock, with device choice](fclk_devices.png)
+
+---
+
+## Study 5: process corners and temperature (`corners.py`)
+
+**What was run.** The main variants, at 1.2, 0.9 and 0.6 V, under the TT, FF and SS corners at
+25 °C and 85 °C: 90 runs. `flsl_k.py` reads `CORNER` (tt / ff / ss) and `TEMP` from the
+environment. Results are in [`corners.json`](corners.json) and [`corners.log`](corners.log).
+
+| Condition | FLSL is lowest-power up to | CMOS ÷ FLSL at 0.01 / 1 / 10 / 100 Hz |
+|---|---|---|
+| TT, 25 °C | 1.35 kHz | 737 / 223 / 52 / 7.7 |
+| TT, 85 °C | 26 kHz | 86 / 86 / 86 / 81 |
+| FF, 25 °C | 32 kHz | 44,000 / 18,000 / 3,900 / 550 |
+| FF, 85 °C | 245 kHz | 1,770 / 1,760 / 1,750 / 1,640 |
+| **SS, 25 °C** | **never** | 0.38 / 0.15 / 0.18 / 0.27 |
+| **SS, 85 °C** | **never** | 0.41 / 0.41 / 0.40 / 0.37 |
+
+**Why the corners split.**
+- FLSL's leakage floor (junction and GIDL) is ≈3–7 fW/gate at 25 °C and ≈1.5–3 pW at 85 °C. It
+  barely changes with the corner.
+- CMOS leakage is dominated by the off-current of the minimum PMOS. In the SKY130 model at 1.2 V
+  that current is 640 pA at FF, 6.3 pA at TT and 0.9 fA at SS.
+- At SS, CMOS therefore leaks only 1–6 fW/gate, already as little as FLSL's floor, and FLSL's
+  extra devices cost more than they save.
+- FLSL delays shrink at FF and 85 °C (native + LVT: 30 ns/stage at FF, 85 °C; 55 µs at SS, 25 °C),
+  so its winning range widens there.
+
+**Worst case over all six conditions:**
+
+| Design | Works everywhere? | Worst leakage/gate | Worst delay/stage |
+|---|---|---|---|
+| Standard FLSL | **no: levels collapse at SS** | 4.8 pW | — |
+| FLSL, LVT guards, 0.6 V | yes | 1.6 pW (FF 85 °C) | 34 ms (SS 25 °C) |
+| **FLSL, native + LVT, 1.2 V** | **yes** | **1.6 pW** (FF 85 °C) | **55 µs** (SS 25 °C) |
+| CMOS, 0.6 V | yes | 2.75 nW (FF 85 °C) | 0.37 µs (SS 25 °C) |
+| CMOS, 1.2 V | yes | 9.1 nW (FF 85 °C) | 0.4 ns |
+
+**Worst-case sign-off.** Leakage budgets are set at the worst case, here FF at 85 °C:
+- Native + LVT FLSL leaks **≈1700× less** than the best CMOS.
+- Its guaranteed clock for the 134-deep block, set by SS at 25 °C, is about **136 Hz**.
+- A typical-case claim needs the SS caveat. A worst-case claim does not.
+
+---
+
 ## What it all means
 
 1. **One guard per path is the right design** (Study 1). The first guard pair removes the
@@ -193,18 +314,29 @@ consistently for rising and falling edges (113 vs 114 fJ at 1.2 V, k = 1).
 2. **In bulk SKY130 the body effect is part of how FLSL works** (Study 2). Isolating the guard
    wells to make them faster leaves the logic levels short of the rails. The gates then never
    fully turn off and leak 10⁵× more. Bulk has no back-gate knob comparable to FDSOI's.
-3. **FLSL is the right choice only for blocks clocked below about 0.1–1 Hz** (Study 3). There it
-   cuts block power by about 700× versus the best CMOS supply. Examples are wake-up timers,
-   retention or watchdog logic, and slow sensor accumulators. Above that rate, CMOS at a reduced
-   supply (0.6 V) is better. Leakage × delay hides this window completely, because it ranks
-   CMOS first at every supply.
-4. **This is the paper's argument, seen from the bulk side.** FDSOI keeps FLSL's leakage
-   advantage and adds forward back-gate bias, which in Part A sped it up 35× for 1.6× leakage.
-   That stretches FLSL's useful range from sub-Hz to tens of kHz. In SKY130 there is no
-   equivalent, so FLSL stays a sub-Hz specialist.
+3. **Judge FLSL by power at a required clock, not leakage × delay** (Study 3). Leakage × delay
+   ranks CMOS first at every supply and hides the range where FLSL wins.
+4. **Bulk FLSL's slowness comes mostly from device choice** (Study 4). With standard devices the
+   logic high sits at one threshold, so every device switches in subthreshold, limiting FLSL to
+   below about 0.1 Hz. Native-Vt headers with LVT footers and core restore full swing. They make
+   it ≈14,000× faster for about the same leakage, and FLSL becomes the lowest-power choice up to
+   ≈1.4 kHz, saving 8–740× versus CMOS. Examples are wake-up timers, retention or watchdog logic,
+   and slow sensor accumulators.
+5. **FLSL bounds worst-case leakage; it doesn't always win in the typical case** (Study 5).
+   - At the slow (SS) corner, SKY130 CMOS already leaks as little as FLSL's floor, and FLSL loses
+     by 2.5–7×.
+   - At FF and 85 °C, the worst case a designer must budget for, FLSL leaks ≈1700× less.
+   - Standard FLSL fails at SS; native + LVT FLSL works at every condition tested.
+6. **Relation to the paper.** FDSOI's forward back-gate bias (35× faster for 1.6× leakage in
+   Part A) is one way to speed FLSL up. In bulk SKY130, choosing low-threshold and native
+   devices is another, and a larger one.
 
 **Caveats.**
-- One corner (TT, 25 °C) and minimum-size devices only.
+- Studies 1–4 use TT, 25 °C. Study 5 covers global corners, not Monte Carlo, so within-die
+  mismatch isn't modelled.
+- The best cell uses a 3.3 V native NMOS (1.0/0.5 µm) and LVT PMOS (L ≥ 0.35 µm), so it is larger
+  than the standard cell. Leakage and speed are compared at unequal area.
+- The SS-corner result depends on the very wide spread of PMOS off-current in the SKY130 model.
 - Block parameters come from the reproduced FIR, not a synthesised SKY130 netlist.
 - FLSL switching energy is measured only at 0.6 and 1.2 V. Elsewhere it is estimated, and the
   result is shown not to depend on it.
@@ -220,8 +352,12 @@ consistently for rising and falling edges (113 vs 114 fJ at 1.2 V, k = 1).
 | `plot_k.py` | Study 1 figure, from `results_k.json` |
 | `wells_check.py`, `plot_wells.py` | Study 2: DC check of the well variants, then its figure |
 | `fclk.py` | Study 3: block power vs clock rate, from `results_tied_e.json` |
+| `guard_speed.py` | Study 4: device-choice variants (`GUARD`/`CORE` in `flsl_k.py`) → `guard_speed.json` |
+| `guard_check.py` | Study 4: physical-solution check and clocked chain test |
+| `fclk_devices.py` | Study 4: block power vs clock with the variants → `fclk_devices.png`, `.json` |
+| `corners.py` | Study 5: TT/FF/SS × 25/85 °C sweep → `corners.json` (resumable through `corners_partial.jsonl`) |
 | `get_pdk.sh` | Copies the SKY130A ngspice models out of the `iic-osic-tools` Docker image (or set `SKY130A`) |
-| `run_k.log`, `run_tied_e.log`, `wells_check.log` | Logs of the runs whose results are committed |
+| `run_k.log`, `run_tied_e.log`, `wells_check.log`, `guard_speed.log`, `guard_check.log`, `corners.log` | Logs of the runs whose results are committed |
 
 To reproduce:
 
@@ -230,4 +366,7 @@ To reproduce:
 python3 flsl_k.py 1.8 1.2 0.9 && python3 plot_k.py                                  # Study 1, ~25 min
 python3 wells_check.py && python3 plot_wells.py                                     # Study 2, ~10 min
 python3 flsl_k.py --k 0,1,2,3 --out results_tied_e.json 1.8 1.2 0.9 0.6 && python3 fclk.py   # Study 3, ~40 min
+python3 guard_speed.py all 1.8 1.2 0.9 0.6 && python3 fclk_devices.py                # Study 4, ~1.5 h
+python3 guard_check.py nat_head_lvt 0.9 1e3 3e3 1e4 3e4                              # Study 4 checks (one example)
+python3 corners.py                                                                  # Study 5, ~2 h
 ```

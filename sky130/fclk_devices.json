@@ -1,0 +1,578 @@
+{
+ "block": {
+  "N": 20564.712743801905,
+  "D": 133.93208392066748,
+  "alpha": 0.21778600938844905
+ },
+ "configs": [
+  {
+   "name": "FLSL std, 1.8 V",
+   "variant": "base",
+   "vdd": 1.8,
+   "leak_W": 9.952638696e-14,
+   "delay_s": 0.09047717039045779,
+   "energy_J": 2.5425e-13,
+   "energy_measured": false,
+   "fmax_Hz": 0.08252325768194776,
+   "P_block_idle_W": 2.0467315582608717e-09
+  },
+  {
+   "name": "FLSL std, 1.2 V",
+   "variant": "base",
+   "vdd": 1.2,
+   "leak_W": 4.017576336e-15,
+   "delay_s": 0.055699925130909565,
+   "energy_J": 1.13e-13,
+   "energy_measured": false,
+   "fmax_Hz": 0.13404813074554517,
+   "P_block_idle_W": 8.262030327613617e-11
+  },
+  {
+   "name": "FLSL std, 0.9 V",
+   "variant": "base",
+   "vdd": 0.9,
+   "leak_W": 6.3918717840000004e-15,
+   "delay_s": 0.05306791268967559,
+   "energy_J": 6.35625e-14,
+   "energy_measured": false,
+   "fmax_Hz": 0.14069652390752221,
+   "P_block_idle_W": 1.3144700713317262e-10
+  },
+  {
+   "name": "FLSL std, 0.6 V",
+   "variant": "base",
+   "vdd": 0.6,
+   "leak_W": 2.7877736760000004e-15,
+   "delay_s": 0.060883498673610925,
+   "energy_J": 2.825e-14,
+   "energy_measured": false,
+   "fmax_Hz": 0.12263537755101903,
+   "P_block_idle_W": 5.732976484167269e-11
+  },
+  {
+   "name": "FLSL LVT guards, 1.8 V",
+   "variant": "lvt_guard",
+   "vdd": 1.8,
+   "leak_W": 2.5550961336e-13,
+   "delay_s": 0.005487854212856071,
+   "energy_J": 2.5425e-13,
+   "energy_measured": false,
+   "fmax_Hz": 1.3605446786421518,
+   "P_block_idle_W": 5.25448180202829e-09
+  },
+  {
+   "name": "FLSL LVT guards, 1.2 V",
+   "variant": "lvt_guard",
+   "vdd": 1.2,
+   "leak_W": 7.0500623280000005e-15,
+   "delay_s": 0.002690578071774599,
+   "energy_J": 1.13e-13,
+   "energy_measured": false,
+   "fmax_Hz": 2.7750433725718477,
+   "P_block_idle_W": 1.4498250660121933e-10
+  },
+  {
+   "name": "FLSL LVT guards, 0.9 V",
+   "variant": "lvt_guard",
+   "vdd": 0.9,
+   "leak_W": 3.23454168e-15,
+   "delay_s": 0.0022455782047788564,
+   "energy_J": 6.35625e-14,
+   "energy_measured": false,
+   "fmax_Hz": 3.324965850922363,
+   "P_block_idle_W": 6.651742050705443e-11
+  },
+  {
+   "name": "FLSL LVT guards, 0.6 V",
+   "variant": "lvt_guard",
+   "vdd": 0.6,
+   "leak_W": 2.57866614e-15,
+   "delay_s": 0.0022380222598706,
+   "energy_J": 2.825e-14,
+   "energy_measured": false,
+   "fmax_Hz": 3.336191502803438,
+   "P_block_idle_W": 5.302952843126847e-11
+  },
+  {
+   "name": "FLSL all-LVT, 1.8 V",
+   "variant": "lvt_all",
+   "vdd": 1.8,
+   "leak_W": 6.742405368000001e-15,
+   "delay_s": 0.004173538127230331,
+   "energy_J": 2.5425e-13,
+   "energy_measured": false,
+   "fmax_Hz": 1.7890026684433784,
+   "P_block_idle_W": 1.3865562959518798e-10
+  },
+  {
+   "name": "FLSL all-LVT, 1.2 V",
+   "variant": "lvt_all",
+   "vdd": 1.2,
+   "leak_W": 6.442695624e-15,
+   "delay_s": 0.0025515586006314567,
+   "energy_J": 1.13e-13,
+   "energy_measured": false,
+   "fmax_Hz": 2.9262392188905437,
+   "P_block_idle_W": 1.3249218480330957e-10
+  },
+  {
+   "name": "FLSL all-LVT, 0.9 V",
+   "variant": "lvt_all",
+   "vdd": 0.9,
+   "leak_W": 5.711150502e-15,
+   "delay_s": 0.0018518320592105359,
+   "energy_J": 6.35625e-14,
+   "energy_measured": false,
+   "fmax_Hz": 4.031937350543716,
+   "P_block_idle_W": 1.1744816951025005e-10
+  },
+  {
+   "name": "FLSL all-LVT, 0.6 V",
+   "variant": "lvt_all",
+   "vdd": 0.6,
+   "leak_W": 2.6456042400000003e-15,
+   "delay_s": 0.0018235396250411463,
+   "energy_J": 2.825e-14,
+   "energy_measured": false,
+   "fmax_Hz": 4.094493338085137,
+   "P_block_idle_W": 5.440609122938436e-11
+  },
+  {
+   "name": "FLSL native hdr, 1.8 V",
+   "variant": "nat_head",
+   "vdd": 1.8,
+   "leak_W": 2.1133774296e-12,
+   "delay_s": 0.00037499257937453873,
+   "energy_J": 2.5425e-13,
+   "energy_measured": false,
+   "fmax_Hz": 19.910982929099,
+   "P_block_idle_W": 4.346099975895843e-08
+  },
+  {
+   "name": "FLSL native hdr, 1.2 V",
+   "variant": "nat_head",
+   "vdd": 1.2,
+   "leak_W": 1.7514603839999997e-14,
+   "delay_s": 0.0006910504878835786,
+   "energy_J": 1.13e-13,
+   "energy_measured": false,
+   "fmax_Hz": 10.804522936279469,
+   "P_block_idle_W": 3.601827967910897e-10
+  },
+  {
+   "name": "FLSL native hdr, 0.9 V",
+   "variant": "nat_head",
+   "vdd": 0.9,
+   "leak_W": 6.801253776e-15,
+   "delay_s": 0.0008550849945494383,
+   "energy_J": 6.35625e-14,
+   "energy_measured": false,
+   "fmax_Hz": 8.731846417676266,
+   "P_block_idle_W": 1.3986583020113803e-10
+  },
+  {
+   "name": "FLSL native hdr + LVT, 1.8 V",
+   "variant": "nat_head_lvt",
+   "vdd": 1.8,
+   "leak_W": 1.8684265824000002e-14,
+   "delay_s": 7.6041847648239955e-06,
+   "energy_J": 4.6135008674639377e-14,
+   "energy_measured": true,
+   "fmax_Hz": 981.8897195928483,
+   "P_block_idle_W": 3.8423655949939524e-10
+  },
+  {
+   "name": "FLSL native hdr + LVT, 1.2 V",
+   "variant": "nat_head_lvt",
+   "vdd": 1.2,
+   "leak_W": 5.251504416e-15,
+   "delay_s": 3.976721616947159e-06,
+   "energy_J": 1.9875718315288986e-14,
+   "energy_measured": true,
+   "fmax_Hz": 1877.544260238434,
+   "P_block_idle_W": 1.0799567978784717e-10
+  },
+  {
+   "name": "FLSL native hdr + LVT, 0.9 V",
+   "variant": "nat_head_lvt",
+   "vdd": 0.9,
+   "leak_W": 1.2588894125999999e-14,
+   "delay_s": 4.588375213282199e-06,
+   "energy_J": 1.1371564017315267e-14,
+   "energy_measured": true,
+   "fmax_Hz": 1627.2581250224866,
+   "P_block_idle_W": 2.588869914633251e-10
+  },
+  {
+   "name": "FLSL native hdr + LVT, 0.6 V",
+   "variant": "nat_head_lvt",
+   "vdd": 0.6,
+   "leak_W": 8.582538492000001e-13,
+   "delay_s": 5.531071215726165e-06,
+   "energy_J": 5.047350627012978e-15,
+   "energy_measured": true,
+   "fmax_Hz": 1349.9140682253865,
+   "P_block_idle_W": 1.7649743870060282e-08
+  },
+  {
+   "name": "CMOS std, 1.8 V",
+   "variant": "cmos",
+   "vdd": 1.8,
+   "leak_W": 2.2777821864e-11,
+   "delay_s": 7.210275514563424e-11,
+   "energy_J": 2.3668637395689106e-14,
+   "energy_measured": true,
+   "fmax_Hz": 103553197.53571624,
+   "P_block_idle_W": 4.6841936356265045e-07
+  },
+  {
+   "name": "CMOS std, 1.2 V",
+   "variant": "cmos",
+   "vdd": 1.2,
+   "leak_W": 7.550489256e-12,
+   "delay_s": 1.9760116264512e-10,
+   "energy_J": 1.0005791910891392e-14,
+   "energy_measured": true,
+   "fmax_Hz": 37785561.312078826,
+   "P_block_idle_W": 1.5527364262480257e-07
+  },
+  {
+   "name": "CMOS std, 0.9 V",
+   "variant": "cmos",
+   "vdd": 0.9,
+   "leak_W": 4.104287406e-12,
+   "delay_s": 8.19476539943761e-10,
+   "energy_J": 5.397847631383161e-15,
+   "energy_measured": true,
+   "fmax_Hz": 9111268.57515366,
+   "P_block_idle_W": 8.440349152239387e-08
+  },
+  {
+   "name": "CMOS std, 0.6 V",
+   "variant": "cmos",
+   "vdd": 0.6,
+   "leak_W": 1.9467951720000003e-12,
+   "delay_s": 3.534367093495031e-08,
+   "energy_J": 2.216477066220054e-15,
+   "energy_measured": true,
+   "fmax_Hz": 211253.40545998208,
+   "P_block_idle_W": 4.003528348320043e-08
+  },
+  {
+   "name": "CMOS LVT, 1.8 V",
+   "variant": "cmos_lvt",
+   "vdd": 1.8,
+   "leak_W": 5.597548668e-09,
+   "delay_s": 9.839487300858198e-11,
+   "energy_J": 3.5180173612849385e-14,
+   "energy_measured": true,
+   "fmax_Hz": 75882722.52573586,
+   "P_block_idle_W": 0.00011511198042687099
+  },
+  {
+   "name": "CMOS LVT, 1.2 V",
+   "variant": "cmos_lvt",
+   "vdd": 1.2,
+   "leak_W": 2.6146587119999995e-09,
+   "delay_s": 1.9548496860563004e-10,
+   "energy_J": 1.28381634924204e-14,
+   "energy_measured": true,
+   "fmax_Hz": 38194603.39954857,
+   "P_block_idle_W": 5.376970533535906e-05
+  },
+  {
+   "name": "CMOS LVT, 0.9 V",
+   "variant": "cmos_lvt",
+   "vdd": 0.9,
+   "leak_W": 1.5420639780000002e-09,
+   "delay_s": 4.001549526717758e-10,
+   "energy_J": 6.559988428169963e-15,
+   "energy_measured": true,
+   "fmax_Hz": 18658948.981170204,
+   "P_block_idle_W": 3.1712102740134465e-05
+  },
+  {
+   "name": "CMOS LVT, 0.6 V",
+   "variant": "cmos_lvt",
+   "vdd": 0.6,
+   "leak_W": 7.475900712e-10,
+   "delay_s": 3.9139653503548705e-09,
+   "energy_J": 2.517060956961175e-15,
+   "energy_measured": true,
+   "fmax_Hz": 1907648.6831413247,
+   "P_block_idle_W": 1.5373975064346413e-05
+  }
+ ],
+ "winners": {
+  "this block": [
+   {
+    "config": "FLSL LVT guards, 0.6 V",
+    "f_from": 0.001,
+    "f_to": 1.4454397707459279
+   },
+   {
+    "config": "FLSL native hdr + LVT, 1.2 V",
+    "f_from": 1.4791083881682072,
+    "f_to": 3.890451449942805
+   },
+   {
+    "config": "FLSL native hdr + LVT, 0.9 V",
+    "f_from": 3.981071705534973,
+    "f_to": 602.5595860743581
+   },
+   {
+    "config": "FLSL native hdr + LVT, 0.6 V",
+    "f_from": 616.5950018614822,
+    "f_to": 1348.9628825916532
+   },
+   {
+    "config": "CMOS std, 0.6 V",
+    "f_from": 1380.3842646028866,
+    "f_to": 208929.6130854041
+   },
+   {
+    "config": "CMOS std, 0.9 V",
+    "f_from": 213796.20895022326,
+    "f_to": 1174897.5549395303
+   },
+   {
+    "config": "CMOS LVT, 0.6 V",
+    "f_from": 1202264.4346174132,
+    "f_to": 1905460.7179632443
+   },
+   {
+    "config": "CMOS std, 0.9 V",
+    "f_from": 1949844.5997580495,
+    "f_to": 8912509.381337477
+   },
+   {
+    "config": "CMOS LVT, 0.9 V",
+    "f_from": 9120108.393559115,
+    "f_to": 18620871.366628658
+   },
+   {
+    "config": "CMOS std, 1.2 V",
+    "f_from": 19054607.179632444,
+    "f_to": 37153522.90971728
+   },
+   {
+    "config": "CMOS LVT, 1.2 V",
+    "f_from": 38018939.632056125,
+    "f_to": 38018939.632056125
+   },
+   {
+    "config": "CMOS std, 1.8 V",
+    "f_from": 38904514.49942805,
+    "f_to": 102329299.22807537
+   }
+  ],
+  "20 FO4 deep": [
+   {
+    "config": "FLSL LVT guards, 0.6 V",
+    "f_from": 0.001,
+    "f_to": 1.4454397707459279
+   },
+   {
+    "config": "FLSL native hdr + LVT, 1.2 V",
+    "f_from": 1.4791083881682072,
+    "f_to": 3.890451449942805
+   },
+   {
+    "config": "FLSL native hdr + LVT, 0.9 V",
+    "f_from": 3.981071705534973,
+    "f_to": 602.5595860743581
+   },
+   {
+    "config": "FLSL native hdr + LVT, 0.6 V",
+    "f_from": 616.5950018614822,
+    "f_to": 1737.8008287493763
+   },
+   {
+    "config": "CMOS std, 0.6 V",
+    "f_from": 1778.2794100389228,
+    "f_to": 1412537.5446227554
+   },
+   {
+    "config": "CMOS LVT, 0.6 V",
+    "f_from": 1445439.770745928,
+    "f_to": 12589254.117941663
+   },
+   {
+    "config": "CMOS std, 0.9 V",
+    "f_from": 12882495.516931323,
+    "f_to": 60255958.60743569
+   },
+   {
+    "config": "CMOS LVT, 0.9 V",
+    "f_from": 61659500.186148345,
+    "f_to": 123026877.0812381
+   },
+   {
+    "config": "CMOS std, 1.2 V",
+    "f_from": 125892541.17941661,
+    "f_to": 251188643.1509582
+   },
+   {
+    "config": "CMOS std, 1.8 V",
+    "f_from": 257039578.27688646,
+    "f_to": 691830970.9189363
+   }
+  ],
+  "activity 0.01": [
+   {
+    "config": "FLSL LVT guards, 0.6 V",
+    "f_from": 0.001,
+    "f_to": 3.311311214825911
+   },
+   {
+    "config": "FLSL all-LVT, 0.6 V",
+    "f_from": 3.3884415613920273,
+    "f_to": 4.073802778041126
+   },
+   {
+    "config": "FLSL native hdr + LVT, 1.2 V",
+    "f_from": 4.168693834703355,
+    "f_to": 85.11380382023759
+   },
+   {
+    "config": "FLSL native hdr + LVT, 0.9 V",
+    "f_from": 87.09635899560814,
+    "f_to": 1621.8100973589299
+   },
+   {
+    "config": "FLSL native hdr + LVT, 1.2 V",
+    "f_from": 1659.5869074375596,
+    "f_to": 1862.0871366628694
+   },
+   {
+    "config": "CMOS std, 0.6 V",
+    "f_from": 1905.4607179632483,
+    "f_to": 208929.6130854041
+   },
+   {
+    "config": "CMOS std, 0.9 V",
+    "f_from": 213796.20895022326,
+    "f_to": 8912509.381337477
+   },
+   {
+    "config": "CMOS std, 1.2 V",
+    "f_from": 9120108.393559115,
+    "f_to": 37153522.90971728
+   },
+   {
+    "config": "CMOS LVT, 1.2 V",
+    "f_from": 38018939.632056125,
+    "f_to": 38018939.632056125
+   },
+   {
+    "config": "CMOS std, 1.8 V",
+    "f_from": 38904514.49942805,
+    "f_to": 102329299.22807537
+   }
+  ],
+  "FLSL E = 0": [
+   {
+    "config": "FLSL LVT guards, 0.6 V",
+    "f_from": 0.001,
+    "f_to": 3.311311214825911
+   },
+   {
+    "config": "FLSL all-LVT, 0.6 V",
+    "f_from": 3.3884415613920273,
+    "f_to": 4.073802778041126
+   },
+   {
+    "config": "FLSL native hdr + LVT, 1.2 V",
+    "f_from": 4.168693834703355,
+    "f_to": 1862.0871366628694
+   },
+   {
+    "config": "CMOS std, 0.6 V",
+    "f_from": 1905.4607179632483,
+    "f_to": 208929.6130854041
+   },
+   {
+    "config": "CMOS std, 0.9 V",
+    "f_from": 213796.20895022326,
+    "f_to": 1174897.5549395303
+   },
+   {
+    "config": "CMOS LVT, 0.6 V",
+    "f_from": 1202264.4346174132,
+    "f_to": 1905460.7179632443
+   },
+   {
+    "config": "CMOS std, 0.9 V",
+    "f_from": 1949844.5997580495,
+    "f_to": 8912509.381337477
+   },
+   {
+    "config": "CMOS LVT, 0.9 V",
+    "f_from": 9120108.393559115,
+    "f_to": 18620871.366628658
+   },
+   {
+    "config": "CMOS std, 1.2 V",
+    "f_from": 19054607.179632444,
+    "f_to": 37153522.90971728
+   },
+   {
+    "config": "CMOS LVT, 1.2 V",
+    "f_from": 38018939.632056125,
+    "f_to": 38018939.632056125
+   },
+   {
+    "config": "CMOS std, 1.8 V",
+    "f_from": 38904514.49942805,
+    "f_to": 102329299.22807537
+   }
+  ],
+  "FLSL E = 20 pJ": [
+   {
+    "config": "FLSL LVT guards, 0.6 V",
+    "f_from": 0.001,
+    "f_to": 0.4365158322401661
+   },
+   {
+    "config": "CMOS std, 0.6 V",
+    "f_from": 0.44668359215096304,
+    "f_to": 208929.6130854041
+   },
+   {
+    "config": "CMOS std, 0.9 V",
+    "f_from": 213796.20895022326,
+    "f_to": 1174897.5549395303
+   },
+   {
+    "config": "CMOS LVT, 0.6 V",
+    "f_from": 1202264.4346174132,
+    "f_to": 1905460.7179632443
+   },
+   {
+    "config": "CMOS std, 0.9 V",
+    "f_from": 1949844.5997580495,
+    "f_to": 8912509.381337477
+   },
+   {
+    "config": "CMOS LVT, 0.9 V",
+    "f_from": 9120108.393559115,
+    "f_to": 18620871.366628658
+   },
+   {
+    "config": "CMOS std, 1.2 V",
+    "f_from": 19054607.179632444,
+    "f_to": 37153522.90971728
+   },
+   {
+    "config": "CMOS LVT, 1.2 V",
+    "f_from": 38018939.632056125,
+    "f_to": 38018939.632056125
+   },
+   {
+    "config": "CMOS std, 1.8 V",
+    "f_from": 38904514.49942805,
+    "f_to": 102329299.22807537
+   }
+  ]
+ }
+}

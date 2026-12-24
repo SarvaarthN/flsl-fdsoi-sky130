@@ -5,5 +5,6 @@ __pycache__/
 # SKY130 PDK copy (53 MB): fetch with sky130/get_pdk.sh
 sky130/sky130A/
 # generated at runtime with machine-specific paths
-sky130/fet_tt.spice
+sky130/fet_*.spice
 report/build/
+sky130/corners_partial.jsonl

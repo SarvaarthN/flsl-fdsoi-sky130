@@ -1,0 +1,143 @@
+0 jobs already done, 90 to run
+tt 25C nat_head_lvt  1.2: leak      5.252 fW  levels 0.000-1.200  delay 3.98e-06 s
+tt 25C nat_head_lvt  0.9: leak      12.59 fW  levels 0.000-0.900  delay 4.59e-06 s
+tt 25C nat_head_lvt  0.6: leak      858.3 fW  levels 0.008-0.600  delay 5.53e-06 s
+tt 85C lvt_guard     0.9: leak       1861 fW  levels 0.000-0.826  delay 6.64e-05 s
+tt 85C base          0.6: leak       1720 fW  levels 0.004-0.227  delay 0.000813 s
+tt 85C base          1.2: leak       3335 fW  levels 0.020-0.466  delay 0.000841 s
+tt 85C lvt_guard     1.2: leak       2501 fW  levels 0.001-1.078  delay 6.84e-05 s
+tt 85C base          0.9: leak       2499 fW  levels 0.009-0.383  delay 0.000831 s
+tt 25C lvt_guard     0.9: leak      3.235 fW  levels 0.000-0.889  delay 0.00225 s
+tt 25C lvt_guard     0.6: leak      2.579 fW  levels 0.000-0.594  delay 0.00224 s
+tt 25C lvt_guard     1.2: leak       7.05 fW  levels 0.001-1.184  delay 0.00269 s
+tt 25C base          1.2: leak      4.018 fW  levels 0.006-0.548  delay 0.0557 s
+tt 85C nat_head_lvt  1.2: leak       1530 fW  levels 0.000-1.200  delay 2.27e-07 s
+tt 25C base          0.9: leak      6.392 fW  levels 0.002-0.461  delay 0.0531 s
+tt 25C base          0.6: leak      2.788 fW  levels 0.001-0.352  delay 0.0609 s
+tt 85C nat_head_lvt  0.9: leak       2073 fW  levels 0.001-0.900  delay 2.8e-07 s
+tt 85C nat_head_lvt  0.6: leak  5.095e+04 fW  levels 0.012-0.600  delay 3.65e-07 s
+tt 85C lvt_guard     0.6: leak       1233 fW  levels 0.000-0.559  delay 7.1e-05 s
+ff 25C nat_head_lvt  1.2: leak       7.55 fW  levels 0.000-1.200  delay 2.36e-07 s
+ff 25C nat_head_lvt  0.6: leak  1.502e+04 fW  levels 0.006-0.600  delay 3.77e-07 s
+ff 25C nat_head_lvt  0.9: leak      129.3 fW  levels 0.000-0.900  delay 2.91e-07 s
+ff 25C base          0.6: leak      79.16 fW  levels 0.003-0.146  delay 0.00182 s
+ff 25C lvt_guard     1.2: leak      13.41 fW  levels 0.000-1.199  delay 0.000213 s
+ss 25C base          1.2: leak      3.696 fW  levels 0.068-0.068  delay nan s
+ss 25C base          0.9: leak       6.48 fW  levels 0.068-0.068  delay nan s
+ss 25C base          0.6: leak      2.963 fW  levels 0.070-0.070  delay nan s
+ff 85C nat_head_lvt  1.2: leak       1635 fW  levels 0.000-1.200  delay 3.02e-08 s
+ff 85C base          0.6: leak       4758 fW  levels 0.008-0.132  delay 5.22e-05 s
+ff 25C base          0.9: leak      5.858 fW  levels 0.000-0.800  delay 0.00483 s
+ff 85C nat_head_lvt  0.9: leak  1.239e+04 fW  levels 0.001-0.900  delay 3.77e-08 s
+ff 25C lvt_guard     0.6: leak      5.531 fW  levels 0.000-0.599  delay 0.000229 s
+ff 25C lvt_guard     0.9: leak      5.388 fW  levels 0.000-0.899  delay 0.000201 s
+ss 85C base          1.2: leak       3430 fW  levels 0.134-0.134  delay nan s
+ff 25C base          1.2: leak      4.485 fW  levels 0.000-0.997  delay 0.00338 s
+ss 85C base          0.9: leak       2577 fW  levels 0.135-0.135  delay nan s
+ss 85C base          0.6: leak       1717 fW  levels 0.137-0.137  delay nan s
+ff 85C base          0.9: leak       2458 fW  levels 0.000-0.670  delay 0.000129 s
+ff 85C base          1.2: leak       3228 fW  levels 0.000-0.865  delay 7.35e-05 s
+ff 85C lvt_guard     1.2: leak       2512 fW  levels 0.000-1.184  delay 8.79e-06 s
+ff 85C lvt_guard     0.6: leak       1558 fW  levels 0.000-0.591  delay 1.08e-05 s
+ff 85C nat_head_lvt  0.6: leak  5.448e+05 fW  levels 0.011-0.600  delay 5.07e-08 s
+tt 25C cmos          1.2: leak       7550 fW  levels 0.000-1.200  delay 1.98e-10 s
+ff 85C lvt_guard     0.9: leak       1880 fW  levels 0.000-0.887  delay 9.05e-06 s
+tt 25C cmos          0.9: leak       4104 fW  levels 0.000-0.900  delay 8.19e-10 s
+tt 25C cmos_lvt      1.2: leak  2.615e+06 fW  levels 0.000-1.200  delay 1.95e-10 s
+tt 25C cmos          0.6: leak       1947 fW  levels 0.000-0.600  delay 3.53e-08 s
+tt 25C cmos_lvt      0.9: leak  1.542e+06 fW  levels 0.000-0.900  delay 4e-10 s
+tt 85C cmos          1.2: leak  3.604e+05 fW  levels 0.000-1.200  delay 1.69e-10 s
+tt 25C cmos_lvt      0.6: leak  7.476e+05 fW  levels 0.000-0.600  delay 3.91e-09 s
+tt 85C cmos          0.9: leak  2.096e+05 fW  levels 0.000-0.900  delay 4.93e-10 s
+tt 85C cmos_lvt      1.2: leak  3.853e+07 fW  levels 0.000-1.200  delay 2.06e-10 s
+tt 85C cmos          0.6: leak  1.065e+05 fW  levels 0.000-0.600  delay 8.68e-09 s
+tt 85C cmos_lvt      0.9: leak  2.306e+07 fW  levels 0.000-0.900  delay 3.95e-10 s
+ss 85C nat_head_lvt  1.2: leak       1539 fW  levels 0.002-1.200  delay 1.79e-06 s
+tt 85C cmos_lvt      0.6: leak  1.145e+07 fW  levels 0.002-0.600  delay 2.2e-09 s
+ff 25C cmos          1.2: leak  7.691e+05 fW  levels 0.000-1.200  delay 1.18e-10 s
+ff 25C cmos          0.9: leak  4.293e+05 fW  levels 0.000-0.900  delay 3.33e-10 s
+ff 25C cmos_lvt      1.2: leak   3.88e+07 fW  levels 0.000-1.200  delay 1.44e-10 s
+ff 25C cmos_lvt      0.9: leak  2.301e+07 fW  levels 0.000-0.900  delay 2.67e-10 s
+ss 25C nat_head_lvt  1.2: leak      6.679 fW  levels 0.000-1.200  delay 5.49e-05 s
+ss 85C nat_head_lvt  0.9: leak       1219 fW  levels 0.001-0.900  delay 2.15e-06 s
+ff 25C cmos_lvt      0.6: leak  1.126e+07 fW  levels 0.001-0.600  delay 1.17e-09 s
+ss 25C nat_head_lvt  0.9: leak        7.6 fW  levels 0.000-0.900  delay 6.02e-05 s
+ff 25C cmos          0.6: leak  2.077e+05 fW  levels 0.000-0.600  delay 5.28e-09 s
+ff 85C cmos          1.2: leak  9.074e+06 fW  levels 0.000-1.200  delay 1.05e-10 s
+ff 85C cmos          0.9: leak  5.356e+06 fW  levels 0.000-0.900  delay 2.4e-10 s
+ff 85C cmos_lvt      1.2: leak  2.417e+08 fW  levels 0.001-1.200  delay 1.51e-10 s
+ss 85C nat_head_lvt  0.6: leak       6151 fW  levels 0.011-0.600  delay 2.7e-06 s
+ff 85C cmos_lvt      0.9: leak  1.485e+08 fW  levels 0.001-0.900  delay 2.68e-10 s
+ff 85C cmos_lvt      0.6: leak  7.674e+07 fW  levels 0.004-0.600  delay 8.94e-10 s
+ss 25C cmos          1.2: leak      5.877 fW  levels 0.000-1.200  delay 4.02e-10 s
+ff 85C cmos          0.6: leak   2.75e+06 fW  levels 0.000-0.600  delay 1.97e-09 s
+ss 25C cmos          0.9: leak      1.839 fW  levels 0.000-0.900  delay 3.01e-09 s
+ss 25C cmos_lvt      1.2: leak  1.926e+05 fW  levels 0.000-1.200  delay 2.96e-10 s
+ss 25C cmos_lvt      0.9: leak  1.135e+05 fW  levels 0.000-0.900  delay 7.14e-10 s
+ss 85C cmos          1.2: leak       1197 fW  levels 0.000-1.200  delay 3.25e-10 s
+ss 85C lvt_guard     0.9: leak       1816 fW  levels 0.002-0.702  delay 0.000611 s
+ss 85C lvt_guard     0.6: leak       1206 fW  levels 0.000-0.496  delay 0.000606 s
+ss 85C cmos          0.9: leak      808.9 fW  levels 0.000-0.900  delay 1.34e-09 s
+ss 85C cmos_lvt      1.2: leak    5.5e+06 fW  levels 0.000-1.200  delay 3.11e-10 s
+ss 25C nat_head_lvt  0.6: leak      62.87 fW  levels 0.009-0.600  delay 7.26e-05 s
+ss 25C cmos_lvt      0.6: leak  5.502e+04 fW  levels 0.000-0.600  delay 1.86e-08 s
+ss 85C cmos_lvt      0.9: leak  3.274e+06 fW  levels 0.000-0.900  delay 6.75e-10 s
+ss 85C lvt_guard     1.2: leak       2431 fW  levels 0.005-0.809  delay 0.000587 s
+ss 25C cmos          0.6: leak      1.013 fW  levels 0.000-0.600  delay 3.71e-07 s
+ss 85C cmos_lvt      0.6: leak  1.611e+06 fW  levels 0.001-0.600  delay 7.41e-09 s
+ss 25C lvt_guard     1.2: leak          3 fW  levels 0.001-1.011  delay 0.0325 s
+ss 25C lvt_guard     0.9: leak      4.894 fW  levels 0.000-0.823  delay 0.0336 s
+ss 85C cmos          0.6: leak      491.9 fW  levels 0.000-0.600  delay 5.64e-08 s
+ss 25C lvt_guard     0.6: leak      2.648 fW  levels 0.000-0.569  delay 0.0343 s
+
+== tt 25 C: FLSL lowest-power up to 1.35e+03 Hz;  CMOS/FLSL at 0.01/1/10/100 Hz: 737 / 223 / 52.2 / 7.67
+         0.001 –      1.45 Hz : FLSL LVT guards, 0.6 V
+          1.48 –      3.89 Hz : FLSL native hdr + LVT, 1.2 V
+          3.98 –       603 Hz : FLSL native hdr + LVT, 0.9 V
+           617 –  1.35e+03 Hz : FLSL native hdr + LVT, 0.6 V
+      1.38e+03 –  2.09e+05 Hz : CMOS std, 0.6 V
+      2.14e+05 –  1.17e+06 Hz : CMOS std, 0.9 V
+       1.2e+06 –  1.91e+06 Hz : CMOS LVT, 0.6 V
+      1.95e+06 –  8.91e+06 Hz : CMOS std, 0.9 V
+      9.12e+06 –  1.86e+07 Hz : CMOS LVT, 0.9 V
+
+== tt 85 C: FLSL lowest-power up to 2.63e+04 Hz;  CMOS/FLSL at 0.01/1/10/100 Hz: 86.4 / 86.4 / 85.9 / 81.2
+         0.001 –       105 Hz : FLSL LVT guards, 0.6 V
+           107 –       110 Hz : FLSL native hdr + LVT, 1.2 V
+           112 –       112 Hz : FLSL LVT guards, 0.9 V
+           115 –       251 Hz : FLSL native hdr + LVT, 1.2 V
+           257 –  2.63e+04 Hz : FLSL native hdr + LVT, 0.9 V
+      2.69e+04 –  8.51e+05 Hz : CMOS std, 0.6 V
+      8.71e+05 –  1.51e+07 Hz : CMOS std, 0.9 V
+
+== ff 25 C: FLSL lowest-power up to 3.16e+04 Hz;  CMOS/FLSL at 0.01/1/10/100 Hz: 4.39e+04 / 1.78e+04 / 3.94e+03 / 546
+         0.001 –    0.0562 Hz : FLSL std, 1.2 V
+        0.0575 –      1.23 Hz : FLSL LVT guards, 0.6 V
+          1.26 –      60.3 Hz : FLSL native hdr + LVT, 1.2 V
+          61.7 –  1.02e+04 Hz : FLSL native hdr + LVT, 0.9 V
+      1.05e+04 –  1.95e+04 Hz : FLSL native hdr + LVT, 0.6 V
+         2e+04 –  2.51e+04 Hz : FLSL native hdr + LVT, 0.9 V
+      2.57e+04 –  3.16e+04 Hz : FLSL native hdr + LVT, 1.2 V
+      3.24e+04 –  1.41e+06 Hz : CMOS std, 0.6 V
+      1.45e+06 –  2.24e+07 Hz : CMOS std, 0.9 V
+
+== ff 85 C: FLSL lowest-power up to 2.45e+05 Hz;  CMOS/FLSL at 0.01/1/10/100 Hz: 1.77e+03 / 1.76e+03 / 1.75e+03 / 1.64e+03
+         0.001 –       676 Hz : FLSL LVT guards, 0.6 V
+           692 –       813 Hz : FLSL LVT guards, 0.9 V
+           832 –  5.01e+03 Hz : FLSL native hdr + LVT, 1.2 V
+      5.13e+03 –  1.95e+05 Hz : FLSL native hdr + LVT, 0.9 V
+         2e+05 –  2.45e+05 Hz : FLSL native hdr + LVT, 1.2 V
+      2.51e+05 –  3.72e+06 Hz : CMOS std, 0.6 V
+       3.8e+06 –  3.09e+07 Hz : CMOS std, 0.9 V
+
+== ss 25 C: FLSL lowest-power up to 0 Hz;  CMOS/FLSL at 0.01/1/10/100 Hz: 0.376 / 0.148 / 0.178 / 0.273
+         0.001 –     2e+04 Hz : CMOS std, 0.6 V
+      2.04e+04 –  8.51e+04 Hz : CMOS std, 0.9 V
+      8.71e+04 –  3.98e+05 Hz : CMOS LVT, 0.6 V
+      4.07e+05 –  2.45e+06 Hz : CMOS std, 0.9 V
+      2.51e+06 –  1.02e+07 Hz : CMOS LVT, 0.9 V
+
+== ss 85 C: FLSL lowest-power up to 0 Hz;  CMOS/FLSL at 0.01/1/10/100 Hz: 0.408 / 0.406 / 0.399 / 0.365
+         0.001 –  1.32e+05 Hz : CMOS std, 0.6 V
+      1.35e+05 –   5.5e+06 Hz : CMOS std, 0.9 V
+      5.62e+06 –   1.1e+07 Hz : CMOS LVT, 0.9 V
